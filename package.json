@@ -2,6 +2,7 @@
   "name": "markly",
   "private": true,
   "version": "0.0.1",
+  "packageManager": "pnpm@10.30.3",
   "type": "module",
   "scripts": {
     "build": "vite build",
