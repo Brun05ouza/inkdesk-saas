@@ -2,120 +2,180 @@
 
 :root {
   --font-size: 16px;
-  --background: #ffffff;
-  --foreground: oklch(0.145 0 0);
-  --card: #ffffff;
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #030213;
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.0058 264.53);
-  --secondary-foreground: #030213;
-  --muted: #ececf0;
-  --muted-foreground: #717182;
-  --accent: #e9ebef;
-  --accent-foreground: #030213;
-  --destructive: #d4183d;
-  --destructive-foreground: #ffffff;
-  --border: rgba(0, 0, 0, 0.1);
-  --input: transparent;
-  --input-background: #f3f3f5;
-  --switch-background: #cbced4;
+
+  /* Brand scale */
+  --brand-950: #0B3D2E;
+  --brand-800: #145C46;
+  --brand-700: #1E7A5D;
+  --brand-500: #2E9D74;
+  --brand-400: #61B795;
+  --brand-200: #A7D6C0;
+  --brand-50: #EAF6F0;
+
+  /* Markly tokens — light-first default */
+  --markly-teal: #145C46;
+  --markly-teal-dark: #0B3D2E;
+  --markly-amber: #D97706;
+  --markly-green: #2E9D74;
+  --markly-bg: #F7FAF8;
+  --markly-bg-sec: #FFFFFF;
+  --markly-card: #FFFFFF;
+  --markly-card-elev: #F1F7F4;
+  --markly-border: #DFE9E4;
+  --markly-border-strong: #CFDCD5;
+  --markly-text: #17211D;
+  --markly-muted: #53625B;
+  --markly-faint: #87948E;
+  --markly-glow-green: rgba(20, 92, 70, 0.10);
+  --markly-glow-beige: rgba(23, 33, 29, 0.04);
+  --markly-accent: #2E9D74;
+  --markly-primary: #145C46;
+  --markly-primary-hover: #0B3D2E;
+  --markly-primary-foreground: #FFFFFF;
+  --markly-primary-soft: #EAF6F0;
+  --markly-input: #FFFFFF;
+  --markly-panel: #F1F7F4;
+  --markly-surface-soft: #EAF6F0;
+  --markly-row-alt: #F1F7F4;
+  --markly-popover: #FFFFFF;
+  --markly-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --markly-ring: rgba(20, 92, 70, 0.22);
+
+  /* shadcn / Tailwind semantic tokens aligned to Markly light */
+  --background: #F7FAF8;
+  --foreground: #17211D;
+  --card: #FFFFFF;
+  --card-foreground: #17211D;
+  --popover: #FFFFFF;
+  --popover-foreground: #17211D;
+  --primary: #145C46;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1F7F4;
+  --secondary-foreground: #17211D;
+  --muted: #F1F7F4;
+  --muted-foreground: #53625B;
+  --accent: #EAF6F0;
+  --accent-foreground: #145C46;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #DFE9E4;
+  --input: #DFE9E4;
+  --input-background: #FFFFFF;
+  --switch-background: #CFDCD5;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #030213;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-:root,
-html[data-markly-theme="dark"] {
-  --markly-teal: #004741;
-  --markly-teal-dark: #003b36;
-  --markly-amber: #d8d0bf;
-  --markly-green: #2f7f68;
-  --markly-bg: #020806;
-  --markly-bg-sec: #06110f;
-  --markly-card: #081713;
-  --markly-card-elev: #0b1d18;
-  --markly-border: rgba(240, 237, 228, 0.10);
-  --markly-border-strong: rgba(240, 237, 228, 0.18);
-  --markly-text: #f0ede4;
-  --markly-muted: rgba(240, 237, 228, 0.68);
-  --markly-faint: rgba(240, 237, 228, 0.45);
-  --markly-glow-green: rgba(0, 71, 65, 0.35);
-  --markly-glow-beige: rgba(240, 237, 228, 0.08);
-  --markly-accent: #d8d0bf;
+  --ring: rgba(20, 92, 70, 0.35);
+  --chart-1: #0B3D2E;
+  --chart-2: #145C46;
+  --chart-3: #1E7A5D;
+  --chart-4: #2E9D74;
+  --chart-5: #61B795;
+  --radius: 0.75rem;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #53625B;
+  --sidebar-primary: #145C46;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EAF6F0;
+  --sidebar-accent-foreground: #145C46;
+  --sidebar-border: #DFE9E4;
+  --sidebar-ring: rgba(20, 92, 70, 0.35);
 }
 
 html[data-markly-theme="light"],
 [data-markly-theme="light"] {
-  --markly-teal: #0d5c53;
-  --markly-teal-dark: #0a4942;
-  --markly-amber: #5f665d;
-  --markly-green: #2f7f68;
-  --markly-bg: #fbfefb;
-  --markly-bg-sec: #ffffff;
-  --markly-card: #ffffff;
-  --markly-card-elev: #f4faf5;
-  --markly-border: rgba(16, 35, 27, 0.12);
-  --markly-border-strong: rgba(16, 35, 27, 0.22);
-  --markly-text: #17231e;
-  --markly-muted: rgba(23, 35, 30, 0.68);
-  --markly-faint: rgba(23, 35, 30, 0.46);
-  --markly-glow-green: rgba(13, 92, 83, 0.10);
-  --markly-glow-beige: rgba(23, 35, 30, 0.045);
-  --markly-accent: #0d5c53;
+  --markly-teal: #145C46;
+  --markly-teal-dark: #0B3D2E;
+  --markly-amber: #D97706;
+  --markly-green: #2E9D74;
+  --markly-bg: #F7FAF8;
+  --markly-bg-sec: #FFFFFF;
+  --markly-card: #FFFFFF;
+  --markly-card-elev: #F1F7F4;
+  --markly-border: #DFE9E4;
+  --markly-border-strong: #CFDCD5;
+  --markly-text: #17211D;
+  --markly-muted: #53625B;
+  --markly-faint: #87948E;
+  --markly-glow-green: rgba(20, 92, 70, 0.10);
+  --markly-glow-beige: rgba(23, 33, 29, 0.04);
+  --markly-accent: #2E9D74;
+  --markly-primary: #145C46;
+  --markly-primary-hover: #0B3D2E;
+  --markly-primary-foreground: #FFFFFF;
+  --markly-primary-soft: #EAF6F0;
+  --markly-input: #FFFFFF;
+  --markly-panel: #F1F7F4;
+  --markly-surface-soft: #EAF6F0;
+  --markly-row-alt: #F1F7F4;
+  --markly-popover: #FFFFFF;
+  --markly-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --markly-ring: rgba(20, 92, 70, 0.22);
 }
 
+html[data-markly-theme="dark"],
+[data-markly-theme="dark"],
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --markly-teal: #2E9D74;
+  --markly-teal-dark: #1E7A5D;
+  --markly-amber: #D8D0BF;
+  --markly-green: #61B795;
+  --markly-bg: #0A1612;
+  --markly-bg-sec: #0F1F1A;
+  --markly-card: #12241E;
+  --markly-card-elev: #163029;
+  --markly-border: rgba(231, 240, 235, 0.12);
+  --markly-border-strong: rgba(231, 240, 235, 0.20);
+  --markly-text: #EAF6F0;
+  --markly-muted: rgba(234, 246, 240, 0.72);
+  --markly-faint: rgba(234, 246, 240, 0.48);
+  --markly-glow-green: rgba(46, 157, 116, 0.28);
+  --markly-glow-beige: rgba(234, 246, 240, 0.06);
+  --markly-accent: #61B795;
+  --markly-primary: #2E9D74;
+  --markly-primary-hover: #61B795;
+  --markly-primary-foreground: #0A1612;
+  --markly-primary-soft: rgba(46, 157, 116, 0.16);
+  --markly-input: rgba(10, 22, 18, 0.72);
+  --markly-panel: rgba(10, 22, 18, 0.55);
+  --markly-surface-soft: rgba(46, 157, 116, 0.10);
+  --markly-row-alt: rgba(10, 22, 18, 0.35);
+  --markly-popover: #12241E;
+  --markly-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --markly-ring: rgba(46, 157, 116, 0.35);
+
+  --background: #0A1612;
+  --foreground: #EAF6F0;
+  --card: #12241E;
+  --card-foreground: #EAF6F0;
+  --popover: #12241E;
+  --popover-foreground: #EAF6F0;
+  --primary: #2E9D74;
+  --primary-foreground: #0A1612;
+  --secondary: #163029;
+  --secondary-foreground: #EAF6F0;
+  --muted: #163029;
+  --muted-foreground: rgba(234, 246, 240, 0.68);
+  --accent: rgba(46, 157, 116, 0.16);
+  --accent-foreground: #EAF6F0;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(231, 240, 235, 0.12);
+  --input: rgba(231, 240, 235, 0.16);
+  --input-background: rgba(10, 22, 18, 0.72);
+  --ring: rgba(46, 157, 116, 0.45);
+  --chart-1: #A7D6C0;
+  --chart-2: #61B795;
+  --chart-3: #2E9D74;
+  --chart-4: #1E7A5D;
+  --chart-5: #145C46;
+  --sidebar: #0F1F1A;
+  --sidebar-foreground: rgba(234, 246, 240, 0.72);
+  --sidebar-primary: #2E9D74;
+  --sidebar-primary-foreground: #0A1612;
+  --sidebar-accent: rgba(46, 157, 116, 0.16);
+  --sidebar-accent-foreground: #EAF6F0;
+  --sidebar-border: rgba(231, 240, 235, 0.12);
+  --sidebar-ring: rgba(46, 157, 116, 0.45);
 }
 
 @theme inline {
@@ -167,11 +227,6 @@ html[data-markly-theme="light"],
   body {
     @apply bg-background text-foreground;
   }
-
-  /**
-  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
-  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
-  */
 
   html {
     font-size: var(--font-size);
@@ -246,60 +301,20 @@ html[data-markly-theme="light"],
   }
 
   [data-markly-theme="light"] :where([data-slot="sidebar-inset"], main.markly-dashboard-main) {
-    background:
-      radial-gradient(circle at 18% 0%, rgba(13, 92, 83, 0.055), transparent 30%),
-      radial-gradient(circle at 80% 12%, rgba(13, 92, 83, 0.045), transparent 28%),
-      linear-gradient(180deg, #ffffff 0%, #fbfefb 52%, #f6fbf7 100%) !important;
+    background: var(--markly-bg) !important;
     color: var(--markly-text) !important;
   }
 
-  [data-markly-theme="light"] header {
-    background: rgba(255, 255, 255, 0.92) !important;
+  /* Dashboard / app chrome only — não forçar branco no header da landing. */
+  [data-markly-theme="light"] header:not([data-landing-header]) {
+    background: #FFFFFF !important;
     border-color: var(--markly-border) !important;
-    box-shadow: 0 16px 44px rgba(23, 35, 30, 0.06) !important;
+    box-shadow: none !important;
   }
 
-  [data-markly-theme="light"] [data-sidebar="sidebar"] {
-    background:
-      radial-gradient(circle at 18% 4%, rgba(0, 71, 65, 0.075), transparent 28%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(249, 253, 249, 0.98)) !important;
-    color: var(--markly-text) !important;
-  }
-
+  [data-markly-theme="light"] [data-sidebar="sidebar"],
   [data-markly-theme="light"] [data-sidebar="sidebar"] > [aria-hidden="true"]:first-child {
-    background:
-      radial-gradient(circle at 18% 4%, rgba(13, 92, 83, 0.08), transparent 28%),
-      radial-gradient(circle at 78% 34%, rgba(13, 92, 83, 0.055), transparent 34%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 254, 250, 0.98) 58%, rgba(245, 251, 246, 0.98)) !important;
-  }
-
-  [data-markly-theme="light"] :where(
-    [style*="background: #020806"],
-    [style*="background: #06110F"],
-    [style*="background: #081713"],
-    [style*="background: #0B1D18"],
-    [style*="background: rgb(2, 8, 6"],
-    [style*="background: rgb(6, 17, 15"],
-    [style*="background: rgb(8, 23, 19"],
-    [style*="background: rgb(11, 29, 24"],
-    [style*="background: rgba(2,8,6"],
-    [style*="background: rgba(4,9,7"],
-    [style*="background: rgba(5,14,12"],
-    [style*="background: rgba(6,17,15"],
-    [style*="background: rgba(2, 8, 6"],
-    [style*="background: rgba(4, 9, 7"],
-    [style*="background: rgba(5, 14, 12"],
-    [style*="background: rgba(6, 17, 15"]
-  ) {
-    background: var(--markly-card) !important;
-  }
-
-  [data-markly-theme="light"] :where(div, section, article, button, input, span, li) {
-    border-color: var(--markly-border) !important;
-  }
-
-  [data-markly-theme="light"] :where(input, textarea, select) {
-    background: rgba(255, 255, 255, 0.88) !important;
+    background: #FFFFFF !important;
     color: var(--markly-text) !important;
   }
 
@@ -309,86 +324,86 @@ html[data-markly-theme="light"],
 
   html[data-markly-theme="light"] .markly-setup-select-trigger,
   [data-markly-theme="light"] .markly-setup-select-trigger {
-    background: #ffffff !important;
-    border-color: rgba(16, 35, 27, 0.16) !important;
+    background: #FFFFFF !important;
+    border-color: var(--markly-border) !important;
     color: var(--markly-text) !important;
-    box-shadow: 0 1px 2px rgba(23, 35, 30, 0.05) !important;
+    box-shadow: var(--markly-shadow) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-select-trigger[data-placeholder],
   [data-markly-theme="light"] .markly-setup-select-trigger[data-placeholder] {
-    color: rgba(23, 35, 30, 0.58) !important;
+    color: var(--markly-faint) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-select-trigger:hover,
   [data-markly-theme="light"] .markly-setup-select-trigger:hover {
-    background: #f8fbf9 !important;
-    border-color: rgba(13, 92, 83, 0.28) !important;
+    background: var(--markly-primary-soft) !important;
+    border-color: color-mix(in srgb, var(--markly-primary) 28%, transparent) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-select-trigger[data-state="open"],
   [data-markly-theme="light"] .markly-setup-select-trigger[data-state="open"] {
-    border-color: rgba(13, 92, 83, 0.42) !important;
-    box-shadow: 0 0 0 3px rgba(13, 92, 83, 0.09) !important;
+    border-color: var(--markly-primary) !important;
+    box-shadow: 0 0 0 3px var(--markly-ring) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-select-content,
   [data-markly-theme="light"] .markly-setup-select-content {
-    background: #ffffff !important;
-    border-color: rgba(16, 35, 27, 0.14) !important;
+    background: #FFFFFF !important;
+    border-color: var(--markly-border) !important;
     color: var(--markly-text) !important;
-    box-shadow: 0 8px 24px rgba(23, 35, 30, 0.14) !important;
+    box-shadow: 0 8px 24px rgba(23, 33, 29, 0.10) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-select-item,
   [data-markly-theme="light"] .markly-setup-select-item {
-    color: rgba(23, 35, 30, 0.76) !important;
+    color: var(--markly-muted) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-select-item:focus,
   [data-markly-theme="light"] .markly-setup-select-item:focus {
-    background: rgba(13, 92, 83, 0.08) !important;
+    background: var(--markly-primary-soft) !important;
     color: var(--markly-text) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-time-field[data-disabled="true"],
   [data-markly-theme="light"] .markly-setup-time-field[data-disabled="true"] {
-    background: #f5f8f6 !important;
-    border-color: rgba(16, 35, 27, 0.12) !important;
+    background: var(--markly-panel) !important;
+    border-color: var(--markly-border) !important;
     opacity: 1 !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-time-field[data-disabled="true"] .markly-setup-time-trigger,
   [data-markly-theme="light"] .markly-setup-time-field[data-disabled="true"] .markly-setup-time-trigger {
-    color: rgba(23, 35, 30, 0.58) !important;
+    color: var(--markly-faint) !important;
     opacity: 1 !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-time-field[data-disabled="true"] span,
   [data-markly-theme="light"] .markly-setup-time-field[data-disabled="true"] span {
-    color: rgba(23, 35, 30, 0.48) !important;
+    color: var(--markly-faint) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-flexible-row,
   [data-markly-theme="light"] .markly-setup-flexible-row {
-    background: #ffffff !important;
-    border-color: rgba(16, 35, 27, 0.14) !important;
+    background: #FFFFFF !important;
+    border-color: var(--markly-border) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-checkbox,
   [data-markly-theme="light"] .markly-setup-checkbox {
     position: relative;
-    border: 1px solid rgba(16, 35, 27, 0.22) !important;
+    border: 1px solid var(--markly-border-strong) !important;
     border-radius: 6px !important;
-    background: #ffffff !important;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72) !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-checkbox[aria-checked="true"],
   [data-markly-theme="light"] .markly-setup-checkbox[aria-checked="true"] {
-    border-color: #0d5c53 !important;
-    background: #0d5c53 !important;
-    box-shadow: 0 0 0 3px rgba(13, 92, 83, 0.10) !important;
+    border-color: var(--markly-primary) !important;
+    background: var(--markly-primary) !important;
+    box-shadow: 0 0 0 3px var(--markly-ring) !important;
   }
 
   html[data-markly-theme="light"] .markly-setup-checkbox[aria-checked="true"]::after,
@@ -409,7 +424,86 @@ html[data-markly-theme="light"],
 
   [data-markly-theme="light"] input::placeholder,
   [data-markly-theme="light"] textarea::placeholder {
-    color: rgba(23, 35, 30, 0.42) !important;
+    color: var(--markly-faint) !important;
+  }
+
+  [data-markly-theme="light"] :where(input, textarea, select) {
+    background: var(--markly-input) !important;
+    color: var(--markly-text) !important;
+  }
+
+  [data-markly-theme="light"] [data-sidebar="menu-button"] {
+    color: var(--markly-muted) !important;
+  }
+
+  [data-markly-theme="light"] [data-sidebar="menu-button"]:hover {
+    background: var(--markly-primary-soft) !important;
+    color: var(--markly-primary) !important;
+  }
+
+  [data-markly-theme="light"] [data-sidebar="menu-button"][data-active="true"] {
+    background: var(--markly-primary-soft) !important;
+    color: var(--markly-primary) !important;
+  }
+
+  [data-markly-theme="light"] [data-sidebar="menu-badge"] {
+    background: var(--markly-primary) !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  [data-markly-theme="light"] .markly-date-filter-menu {
+    background: #FFFFFF !important;
+    color: var(--markly-text) !important;
+    box-shadow: 0 12px 32px rgba(23, 33, 29, 0.10) !important;
+  }
+
+  [data-markly-theme="light"] .markly-date-calendar-panel {
+    background: #FFFFFF !important;
+  }
+
+  [data-markly-theme="light"] .markly-theme-toggle {
+    background: var(--markly-panel) !important;
+    border-color: var(--markly-border) !important;
+    color: var(--markly-text) !important;
+  }
+
+  [data-markly-theme="light"] .markly-theme-toggle-thumb {
+    background: var(--markly-primary) !important;
+    color: #FFFFFF !important;
+  }
+
+  [data-markly-theme="light"] .markly-status-chip {
+    background: var(--markly-primary-soft) !important;
+    border-color: color-mix(in srgb, var(--markly-primary) 24%, transparent) !important;
+    color: var(--markly-primary) !important;
+    box-shadow: none !important;
+  }
+
+  /* Bridge leftover dark hardcodes when light theme is active */
+  [data-markly-theme="light"] :where(
+    [style*="background: #020806"],
+    [style*="background: #06110F"],
+    [style*="background: #06110f"],
+    [style*="background: #081713"],
+    [style*="background: #0B1D18"],
+    [style*="background: rgb(2, 8, 6"],
+    [style*="background: rgb(6, 17, 15"],
+    [style*="background: rgb(8, 23, 19"],
+    [style*="background: rgb(11, 29, 24"],
+    [style*="background: rgba(2,8,6"],
+    [style*="background: rgba(4,9,7"],
+    [style*="background: rgba(5,14,12"],
+    [style*="background: rgba(6,17,15"],
+    [style*="background: rgba(2, 8, 6"],
+    [style*="background: rgba(4, 9, 7"],
+    [style*="background: rgba(5, 14, 12"],
+    [style*="background: rgba(6, 17, 15"],
+    [style*="background: rgba(8,23,19"],
+    [style*="background: rgba(8, 23, 19"]
+  ) {
+    background: var(--markly-input) !important;
   }
 
   [data-markly-theme="light"] :where(
@@ -436,84 +530,10 @@ html[data-markly-theme="light"],
     [class*="focus:text-[#F0EDE4]"]:focus,
     [class*="data-[active=true]:text-[#F0EDE4]"][data-active="true"]
   ) {
-    color: var(--markly-text) !important;
+    color: var(--markly-primary) !important;
   }
 
   [data-markly-theme="light"] :where(svg) {
     color: currentColor !important;
-  }
-
-  [data-markly-theme="light"] [data-sidebar="menu-button"] {
-    color: rgba(23, 35, 30, 0.70) !important;
-  }
-
-  [data-markly-theme="light"] [data-sidebar="menu-button"]:hover,
-  [data-markly-theme="light"] [data-sidebar="menu-button"][data-active="true"] {
-    color: var(--markly-text) !important;
-  }
-
-  [data-markly-theme="light"] [data-sidebar="menu-badge"] {
-    background: #17231e !important;
-    border-color: rgba(23, 35, 30, 0.16) !important;
-    color: #ffffff !important;
-    box-shadow: 0 10px 24px rgba(23, 35, 30, 0.12) !important;
-  }
-
-  [data-markly-theme="light"] .markly-date-filter-menu {
-    background: rgba(255, 255, 255, 0.97) !important;
-    color: var(--markly-text) !important;
-    box-shadow: 0 28px 74px rgba(23, 35, 30, 0.16) !important;
-  }
-
-  [data-markly-theme="light"] .markly-date-calendar-panel {
-    background:
-      radial-gradient(circle at 50% 0%, rgba(13, 92, 83, 0.08), transparent 46%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(246, 251, 247, 0.94)) !important;
-  }
-
-  [data-markly-theme="light"] .markly-date-calendar-panel :where([class*="text-[#F0EDE4]"]) {
-    color: var(--markly-text) !important;
-  }
-
-  [data-markly-theme="light"] .markly-date-calendar-panel :where([class*="text-[#D8D0BF]"]) {
-    color: var(--markly-accent) !important;
-  }
-
-  [data-markly-theme="light"] .markly-date-calendar-panel :where([class*="text-[rgba(240"]) {
-    color: var(--markly-muted) !important;
-  }
-
-  [data-markly-theme="light"] .markly-date-calendar-panel :where(
-    [class*="bg-[rgba(2,8,6"],
-    [class*="bg-[rgba(216,208,191"]
-  ) {
-    background: rgba(23, 35, 30, 0.05) !important;
-  }
-
-  [data-markly-theme="light"] .markly-date-calendar-panel :where([class*="hover:bg-[rgba(216,208,191"]):hover {
-    background: rgba(13, 92, 83, 0.08) !important;
-  }
-
-  [data-markly-theme="light"] .markly-date-calendar-panel :where([class*="bg-[#F0EDE4]"]) {
-    background: var(--markly-text) !important;
-    color: #ffffff !important;
-  }
-
-  [data-markly-theme="light"] .markly-theme-toggle {
-    background: rgba(23, 35, 30, 0.07) !important;
-    border-color: rgba(23, 35, 30, 0.16) !important;
-    color: var(--markly-text) !important;
-  }
-
-  [data-markly-theme="light"] .markly-theme-toggle-thumb {
-    background: var(--markly-text) !important;
-    color: #ffffff !important;
-  }
-
-  [data-markly-theme="light"] .markly-status-chip {
-    background: linear-gradient(90deg, rgba(13, 92, 83, 0.12), rgba(255, 255, 255, 0.86), rgba(13, 92, 83, 0.06)) !important;
-    border-color: rgba(0, 71, 65, 0.24) !important;
-    color: var(--markly-text) !important;
-    box-shadow: 0 14px 34px rgba(23, 35, 30, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.62) !important;
   }
 }

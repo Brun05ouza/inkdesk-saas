@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState, FormEvent } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from "lucide-react"
 import marklyIcon from "../../assets/icon-markly.png"
-import DarkVeil from "../components/DarkVeil/DarkVeil"
 import LottieCheckbox from "../components/LottieCheckbox"
 import { startDevSession, validateDevAccess } from "../devAccess"
 import { T } from "../theme"
@@ -26,14 +25,13 @@ function Brand() {
       <span
         className="flex h-12 w-12 items-center justify-center rounded-[14px] border"
         style={{
-          background: "rgba(240,237,228,0.06)",
-          borderColor: "rgba(240,237,228,0.12)",
-          boxShadow: "0 16px 40px rgba(0,0,0,0.24)",
+          background: T.primarySoft,
+          borderColor: T.border,
         }}
       >
         <img src={marklyIcon} alt="" className="h-8 w-8 object-contain" aria-hidden="true" />
       </span>
-      <span className="font-display text-[26px] font-bold" style={{ letterSpacing: "-0.04em" }}>
+      <span className="font-display text-[26px] font-bold" style={{ letterSpacing: "-0.04em", color: T.tealDark }}>
         Markly
       </span>
     </a>
@@ -67,12 +65,12 @@ function Field({
       <div
         className="flex items-center gap-2.5 rounded-[12px] border px-3.5 py-2.5 transition-all duration-200"
         style={{
-          background: "rgba(2,8,6,0.58)",
-          borderColor: focused ? "rgba(216,208,191,0.38)" : "rgba(240,237,228,0.12)",
-          boxShadow: focused ? "0 0 0 3px rgba(216,208,191,0.08)" : "none",
+          background: T.input,
+          borderColor: focused ? T.primary : T.border,
+          boxShadow: focused ? `0 0 0 3px ${T.ring}` : "none",
         }}
       >
-        <Icon size={15} style={{ color: focused ? T.accent : T.faint }} />
+        <Icon size={15} style={{ color: focused ? T.primary : T.faint }} />
         <input
           type={isPassword && show ? "text" : type}
           required
@@ -81,7 +79,7 @@ function Field({
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          className="w-full bg-transparent text-[13px] outline-none placeholder:text-[rgba(240,237,228,0.34)]"
+          className="w-full bg-transparent text-[13px] outline-none"
           style={{ color: T.text }}
         />
         {isPassword && (
@@ -119,7 +117,7 @@ function ModeSwitch({ mode }: { mode: AuthMode }) {
   ] as const
 
   return (
-    <div className="grid grid-cols-2 rounded-[14px] border p-1" style={{ background: "rgba(2,8,6,0.42)", borderColor: T.border }}>
+    <div className="grid grid-cols-2 rounded-[14px] border p-1" style={{ background: T.panel, borderColor: T.border }}>
       {items.map((item) => {
         const active = mode === item.key
         return (
@@ -127,13 +125,13 @@ function ModeSwitch({ mode }: { mode: AuthMode }) {
             key={item.key}
             href={item.href}
             className="relative flex h-9 items-center justify-center rounded-[10px] text-[12.5px] font-semibold transition-colors duration-200"
-            style={{ color: active ? T.bg : T.faint }}
+            style={{ color: active ? T.primaryForeground : T.faint }}
           >
             {active && (
               <motion.span
                 layoutId="auth-mode-pill"
                 className="absolute inset-0 rounded-[10px]"
-                style={{ background: T.text }}
+                style={{ background: T.primary }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               />
             )}
@@ -159,13 +157,16 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
     window.scrollTo(0, 0)
     setSent(false)
     setError("")
+    const root = document.documentElement
+    root.dataset.marklyTheme = "light"
+    root.classList.remove("dark")
   }, [mode])
 
   const copy = useMemo(() => {
     if (isSignup) {
       return {
         title: "Crie sua conta",
-        subtitle: "Comece seu teste gratuito e organize seu estúdio em um só lugar.",
+        subtitle: "Comece seu teste gratuito e organize seu negócio em um só lugar.",
       }
     }
 
@@ -207,24 +208,14 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
 
   return (
     <main className="relative min-h-screen overflow-hidden px-4 py-8" style={{ background: T.bg, fontFamily: "Poppins, sans-serif" }}>
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <DarkVeil
-          hueShift={175}
-          noiseIntensity={0.02}
-          speed={1.05}
-          warpAmount={0.22}
-          resolutionScale={1}
-        />
-        {/* Força o véu para o teal do projeto e elimina faixas avermelhadas do shader */}
-        <div className="absolute inset-0" style={{ background: "#004741", mixBlendMode: "color", opacity: 0.92 }} />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 55% at 50% 40%, transparent 0%, rgba(2,8,6,0.58) 70%, rgba(2,8,6,0.92) 100%), linear-gradient(180deg, rgba(0,71,65,0.28), transparent 45%, rgba(2,8,6,0.62) 100%)",
-          }}
-        />
-      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 45% at 50% 0%, rgba(46,157,116,0.10), transparent 55%), radial-gradient(ellipse 40% 30% at 90% 80%, rgba(20,92,70,0.06), transparent 50%)",
+        }}
+      />
 
       <section className="relative z-10 mx-auto flex min-h-[calc(100vh-64px)] w-full max-w-[440px] flex-col justify-center">
         <Brand />
@@ -232,11 +223,9 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
         <motion.div
           className="w-full rounded-[22px] border p-5"
           style={{
-            background: "rgba(8,23,19,0.72)",
-            borderColor: "rgba(240,237,228,0.12)",
-            boxShadow: "0 28px 80px rgba(0,0,0,0.38), inset 0 1px 0 rgba(240,237,228,0.06)",
-            backdropFilter: "blur(16px)",
-            WebkitBackdropFilter: "blur(16px)",
+            background: T.card,
+            borderColor: T.border,
+            boxShadow: T.shadow,
           }}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -277,7 +266,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
                   {error && (
                     <motion.p
                       className="rounded-[10px] border px-3 py-2 text-[11.5px] font-medium"
-                      style={{ background: "rgba(232,160,160,0.08)", borderColor: "rgba(232,160,160,0.2)", color: "#F0B7B7" }}
+                      style={{ background: "rgba(220,38,38,0.06)", borderColor: "rgba(220,38,38,0.22)", color: "#B91C1C" }}
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
@@ -293,7 +282,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
                     <button type="button" onClick={() => setAgreed(!agreed)} className="min-w-0 text-left text-[11.5px] leading-5">
                       <span style={{ color: T.faint }}>
                         Eu concordo com os{" "}
-                        <span className="font-semibold underline-offset-2 hover:underline" style={{ color: T.accent }}>
+                        <span className="font-semibold underline-offset-2 hover:underline" style={{ color: T.primary }}>
                           Termos e a Política de Privacidade
                         </span>
                       </span>
@@ -301,7 +290,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
                   </div>
                 ) : (
                   <div className="pt-1 text-right">
-                    <a href="#/login" className="text-[11.5px] font-semibold transition-colors duration-200 hover:text-[#F0EDE4]" style={{ color: T.faint }}>
+                    <a href="#/login" className="text-[11.5px] font-semibold transition-colors duration-200 hover:underline" style={{ color: T.muted }}>
                       Esqueceu a senha?
                     </a>
                   </div>
@@ -311,8 +300,8 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
                   type="submit"
                   className="mt-1 flex w-full items-center justify-center gap-2 rounded-[12px] py-3.5 text-[13.5px] font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={isSignup && !agreed}
-                  style={{ background: T.text, color: T.bg }}
-                  whileHover={isSignup && !agreed ? undefined : { y: -1 }}
+                  style={{ background: T.primary, color: T.primaryForeground }}
+                  whileHover={isSignup && !agreed ? undefined : { y: -1, backgroundColor: "#0B3D2E" }}
                   whileTap={isSignup && !agreed ? undefined : { scale: 0.99 }}
                 >
                   {sent ? (isSignup ? "Conta criada!" : "Bem-vindo!") : isSignup ? "Criar conta" : "Entrar"}
@@ -320,22 +309,22 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
                 </motion.button>
 
                 <div className="my-1 flex items-center gap-3">
-                  <span className="h-px flex-1" style={{ background: "rgba(240,237,228,0.12)" }} />
+                  <span className="h-px flex-1" style={{ background: T.border }} />
                   <span className="text-[11px]" style={{ color: T.faint }}>
                     Ou {isSignup ? "cadastre-se" : "entre"} com
                   </span>
-                  <span className="h-px flex-1" style={{ background: "rgba(240,237,228,0.12)" }} />
+                  <span className="h-px flex-1" style={{ background: T.border }} />
                 </div>
 
                 <motion.button
                   type="button"
                   className="flex w-full items-center justify-center gap-2.5 rounded-[12px] border py-3 text-[13px] font-semibold"
                   style={{
-                    background: "rgba(240,237,228,0.04)",
-                    borderColor: "rgba(240,237,228,0.14)",
+                    background: T.card,
+                    borderColor: T.border,
                     color: T.text,
                   }}
-                  whileHover={{ y: -1, backgroundColor: "rgba(240,237,228,0.07)" }}
+                  whileHover={{ y: -1, backgroundColor: "#EAF6F0" }}
                   whileTap={{ scale: 0.99 }}
                 >
                   <GoogleIcon />
@@ -345,7 +334,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
 
               <p className="mt-5 text-center text-[12px]" style={{ color: T.faint }}>
                 {isSignup ? "Já tem uma conta?" : "Ainda não tem conta?"}{" "}
-                <a href={isSignup ? "#/login" : "#/cadastro"} className="font-semibold transition-colors duration-200 hover:underline" style={{ color: T.accent }}>
+                <a href={isSignup ? "#/login" : "#/cadastro"} className="font-semibold transition-colors duration-200 hover:underline" style={{ color: T.primary }}>
                   {isSignup ? "Entrar" : "Criar conta"}
                 </a>
               </p>
@@ -353,7 +342,7 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
           </AnimatePresence>
         </motion.div>
 
-        <p className="mt-4 text-center text-[11px]" style={{ color: "rgba(240,237,228,0.3)" }}>
+        <p className="mt-4 text-center text-[11px]" style={{ color: T.faint }}>
           © 2026 Markly.
         </p>
       </section>

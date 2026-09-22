@@ -104,7 +104,7 @@ function TimeField({
       className="markly-setup-time-field rounded-[14px] border p-3 transition-all duration-200"
       data-disabled={disabled ? "true" : "false"}
       style={{
-        background: disabled ? "rgba(2,8,6,0.28)" : "rgba(2,8,6,0.54)",
+        background: disabled ? "var(--markly-surface-soft)" : "var(--markly-input)",
         borderColor: disabled ? "rgba(240,237,228,0.07)" : "rgba(240,237,228,0.12)",
         boxShadow: "inset 0 1px 0 rgba(240,237,228,0.04)",
         opacity: disabled ? 0.55 : 1,
@@ -121,14 +121,14 @@ function TimeField({
           <SelectValue />
         </SelectTrigger>
         <SelectContent
-          className="z-[150] max-h-[240px] rounded-[14px] border bg-[#081713] p-1 text-[#F0EDE4] shadow-[0_24px_80px_rgba(0,0,0,0.58)]"
+          className="z-[150] max-h-[240px] rounded-[14px] border bg-[var(--markly-popover)] p-1 text-[var(--markly-text)] shadow-[0_24px_80px_rgba(0,0,0,0.58)]"
           style={{ borderColor: "rgba(240,237,228,0.14)" }}
         >
           {timeOptions.map((option) => (
             <SelectItem
               key={option}
               value={option}
-              className="rounded-[10px] px-3 py-2.5 text-[13px] font-semibold text-[rgba(240,237,228,0.78)] focus:bg-[rgba(240,237,228,0.08)] focus:text-[#F0EDE4]"
+              className="rounded-[10px] px-3 py-2.5 text-[13px] font-semibold text-[var(--markly-muted)] focus:bg-[var(--markly-primary-soft)] focus:text-[var(--markly-text)]"
             >
               {option}
             </SelectItem>
@@ -154,9 +154,9 @@ function Chip({
       onClick={onClick}
       className="flex min-h-11 w-full items-center justify-center rounded-full border px-3 py-2 text-center text-[12px] font-semibold leading-tight transition-all duration-200"
       style={{
-        background: active ? T.text : "rgba(2,8,6,0.42)",
-        borderColor: active ? T.text : T.border,
-        color: active ? T.bg : T.muted,
+        background: active ? T.primary : "var(--markly-panel)",
+        borderColor: active ? T.primary : T.border,
+        color: active ? T.primaryForeground : T.muted,
       }}
     >
       {label}
@@ -181,14 +181,14 @@ function VerticalOptionCard({
       aria-pressed={active}
       className="flex items-start gap-3 rounded-[16px] border p-4 text-left transition-all duration-200 hover:-translate-y-0.5"
       style={{
-        background: active ? "rgba(216,208,191,0.08)" : "rgba(2,8,6,0.36)",
-        borderColor: active ? "rgba(216,208,191,0.32)" : T.border,
+        background: active ? "var(--markly-primary-soft)" : "var(--markly-surface-soft)",
+        borderColor: active ? "color-mix(in srgb, var(--markly-primary) 32%, transparent)" : T.border,
       }}
     >
       <span
         className="flex size-10 shrink-0 items-center justify-center rounded-[12px] border"
         style={{
-          background: active ? "rgba(216,208,191,0.12)" : "rgba(2,8,6,0.42)",
+          background: active ? "var(--markly-primary-soft)" : "var(--markly-panel)",
           borderColor: active ? "rgba(216,208,191,0.30)" : T.border,
           color: active ? T.accent : T.muted,
         }}
@@ -364,7 +364,7 @@ export default function StudioSetupModal({ open, theme, initialProfile, onComple
           <div className="h-1 overflow-hidden rounded-full" style={{ background: "rgba(240,237,228,0.08)" }}>
             <motion.div
               className="h-full rounded-full"
-              style={{ background: T.text }}
+              style={{ background: T.primary }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.24 }}
             />
@@ -425,7 +425,7 @@ export default function StudioSetupModal({ open, theme, initialProfile, onComple
                         onChange={(event) => update("studioName", event.target.value)}
                         placeholder={verticalConfig.studioNamePlaceholder}
                         className="w-full rounded-[12px] border px-4 py-3 text-sm outline-none"
-                        style={{ background: "rgba(2,8,6,0.58)", borderColor: T.border, color: T.text }}
+                        style={{ background: "var(--markly-panel)", borderColor: T.border, color: T.text }}
                       />
                     </label>
 
@@ -435,7 +435,7 @@ export default function StudioSetupModal({ open, theme, initialProfile, onComple
                           <p className="text-[12px] font-semibold" style={{ color: T.text }}>Identidade do studio</p>
                           <p className="mt-0.5 text-[11px]" style={{ color: T.faint }}>Escolha um ícone ou suba uma logo leve.</p>
                         </div>
-                        <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[15px] border" style={{ background: "rgba(2,8,6,0.42)", borderColor: T.borderStrong }}>
+                        <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[15px] border" style={{ background: "var(--markly-panel)", borderColor: T.borderStrong }}>
                           {profile.studioLogoDataUrl ? (
                             <img src={profile.studioLogoDataUrl} alt="" className="size-full object-cover" aria-hidden="true" />
                           ) : (
@@ -460,9 +460,9 @@ export default function StudioSetupModal({ open, theme, initialProfile, onComple
                                   type="button"
                                   title={item.label}
                                   onClick={() => update("studioIcon", item.id)}
-                                  className="flex aspect-square items-center justify-center rounded-[12px] border transition duration-200 hover:border-[rgba(216,208,191,0.28)]"
+                                  className="flex aspect-square items-center justify-center rounded-[12px] border transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-primary)_28%,transparent)]"
                                   style={{
-                                    background: active ? "rgba(216,208,191,0.11)" : "rgba(2,8,6,0.36)",
+                                    background: active ? "var(--markly-primary-soft)" : "var(--markly-surface-soft)",
                                     borderColor: active ? "rgba(216,208,191,0.30)" : T.border,
                                     color: active ? T.accent : T.muted,
                                   }}
@@ -476,7 +476,7 @@ export default function StudioSetupModal({ open, theme, initialProfile, onComple
 
                         <div>
                           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Logo opcional</p>
-                          <label className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[12px] border px-3 text-[12px] font-semibold transition duration-200 hover:border-[rgba(216,208,191,0.28)]" style={{ background: "rgba(2,8,6,0.36)", borderColor: T.border, color: T.muted }}>
+                          <label className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[12px] border px-3 text-[12px] font-semibold transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-primary)_28%,transparent)]" style={{ background: "var(--markly-surface-soft)", borderColor: T.border, color: T.muted }}>
                             <Upload size={15} />
                             Subir logo
                             <input
@@ -571,7 +571,7 @@ export default function StudioSetupModal({ open, theme, initialProfile, onComple
                             disabled={profile.flexibleHours}
                           />
                         </div>
-                        <div className="markly-setup-flexible-row mt-3 flex items-center gap-2.5 rounded-[14px] border px-3 py-2.5" style={{ background: "rgba(2,8,6,0.36)", borderColor: T.border }}>
+                        <div className="markly-setup-flexible-row mt-3 flex items-center gap-2.5 rounded-[14px] border px-3 py-2.5" style={{ background: "var(--markly-surface-soft)", borderColor: T.border }}>
                           <LottieCheckbox className="markly-setup-checkbox" checked={profile.flexibleHours} onChange={(checked) => update("flexibleHours", checked)} />
                           <button
                             type="button"
@@ -647,7 +647,7 @@ export default function StudioSetupModal({ open, theme, initialProfile, onComple
             type="button"
             onClick={next}
             className="inline-flex items-center gap-2 rounded-[12px] px-5 py-2.5 text-sm font-semibold"
-            style={{ background: T.text, color: T.bg }}
+            style={{ background: T.primary, color: T.primaryForeground }}
           >
             {primaryLabel} <ArrowRight size={15} />
           </button>

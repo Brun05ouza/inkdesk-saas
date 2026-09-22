@@ -397,8 +397,10 @@ function persistSidebarLayoutMode(mode: SidebarLayoutMode) {
 }
 
 function readAppearanceMode(): AppearanceMode {
-  if (typeof window === "undefined") return "dark"
-  return window.localStorage.getItem(APPEARANCE_MODE_KEY) === "light" ? "light" : "dark"
+  if (typeof window === "undefined") return "light"
+  const raw = window.localStorage.getItem(APPEARANCE_MODE_KEY)
+  if (raw === "dark" || raw === "light") return raw
+  return "light"
 }
 
 function persistAppearanceMode(mode: AppearanceMode) {
@@ -1144,8 +1146,8 @@ const portfolioMock: PortfolioItem[] = [
     source: "Sessão finalizada",
     visibility: "Interno",
     featured: false,
-    coverTone: "linear-gradient(145deg, rgba(0,71,65,0.22), color-mix(in srgb, var(--markly-text) 7%, transparent))",
-    accent: "#004741",
+    coverTone: "linear-gradient(145deg, color-mix(in srgb, var(--markly-primary) 22%, transparent), color-mix(in srgb, var(--markly-text) 7%, transparent))",
+    accent: "var(--markly-primary)",
     description: "Projeto blackwork de alto contraste no braço.",
     tags: ["blackwork", "braço", "alto contraste"],
     files: ["Foto RAW", "Selecionada 01"],
@@ -1186,7 +1188,7 @@ const portfolioMock: PortfolioItem[] = [
     source: "Flash day",
     visibility: "Público",
     featured: false,
-    coverTone: "linear-gradient(145deg, color-mix(in srgb, var(--markly-text) 12%, transparent), rgba(0,71,65,0.16))",
+    coverTone: "linear-gradient(145deg, color-mix(in srgb, var(--markly-text) 12%, transparent), color-mix(in srgb, var(--markly-primary) 16%, transparent))",
     accent: "#D8D0BF",
     description: "Flash autoral com leitura limpa para catálogo rápido.",
     tags: ["flash", "autoral", "panturrilha"],
@@ -1515,7 +1517,7 @@ function clientStatusStyle(status: ClientStatus) {
     }
   }
   return {
-    background: "rgba(0,71,65,0.16)",
+    background: "color-mix(in srgb, var(--markly-primary) 16%, transparent)",
     borderColor: "rgba(0,71,65,0.34)",
     color: T.accent,
   }
@@ -1877,7 +1879,7 @@ function AttentionList({ items: sourceItems }: { items: ReturnType<typeof buildS
                 toast(`${item.action}: ${item.name}`)
               }}
               className="group flex flex-col gap-3 rounded-[14px] border px-4 py-3 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)] sm:flex-row sm:items-center"
-              style={{ background: "rgba(6,17,15,0.76)", borderColor: T.border }}
+              style={{ background: "var(--markly-panel)", borderColor: T.border }}
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold" style={{ color: T.text }}>{item.name}</span>
@@ -1981,7 +1983,7 @@ function MonthYearPicker({ viewDate, onSelect }: { viewDate: Date; onSelect: (da
       <PopoverContent
         align="center"
         className="w-[280px] rounded-[16px] border p-3 shadow-2xl backdrop-blur-xl"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         {step === "year" ? (
           <div>
@@ -2424,17 +2426,17 @@ function AddSessionPopover({ clients, onAdd }: { clients: ClientItem[]; onAdd: (
       <PopoverContent
         align="end"
         className="w-[240px] rounded-[14px] border p-3"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>
           Marcar cliente
         </p>
         <div className="grid gap-2">
           <Select value={clientName} onValueChange={setClientName}>
-            <SelectTrigger className="h-9 rounded-[10px] border text-[12px]" style={{ background: "rgba(2,8,6,0.52)", borderColor: T.border, color: T.text }}>
+            <SelectTrigger className="h-9 rounded-[10px] border text-[12px]" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}>
               <SelectValue placeholder="Cliente" />
             </SelectTrigger>
-            <SelectContent className="rounded-[12px] border" style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}>
+            <SelectContent className="rounded-[12px] border" style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}>
               {clients.map((client) => (
                 <SelectItem key={client.id} value={client.name}>
                   {client.name}
@@ -2443,10 +2445,10 @@ function AddSessionPopover({ clients, onAdd }: { clients: ClientItem[]; onAdd: (
             </SelectContent>
           </Select>
           <Select value={time} onValueChange={setTime}>
-            <SelectTrigger className="h-9 rounded-[10px] border text-[12px]" style={{ background: "rgba(2,8,6,0.52)", borderColor: T.border, color: T.text }}>
+            <SelectTrigger className="h-9 rounded-[10px] border text-[12px]" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="rounded-[12px] border" style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}>
+            <SelectContent className="rounded-[12px] border" style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}>
               {timeOptions.map((option) => (
                 <SelectItem key={option} value={option}>
                   {option}
@@ -2462,7 +2464,7 @@ function AddSessionPopover({ clients, onAdd }: { clients: ClientItem[]; onAdd: (
               setOpen(false)
             }}
             className="mt-1 rounded-[10px] py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
-            style={{ background: T.text, color: T.bg }}
+            style={{ background: T.primary, color: T.primaryForeground }}
           >
             Marcar
           </button>
@@ -2596,7 +2598,7 @@ function CalendarView({
                     <DropdownMenuContent
                       align="start"
                       className="w-[220px] rounded-[14px] border p-1.5"
-                      style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+                      style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
                     >
                       <DropdownMenuLabel className="px-2 py-1.5 text-[11px]" style={{ color: T.faint }}>
                         {event.client} · {event.status}
@@ -2750,7 +2752,7 @@ function BudgetPriorities({ items, onOpen }: { items: BudgetItem[]; onOpen: (ite
           <h3 className="text-sm font-semibold" style={{ color: T.text }}>Prioridades de hoje</h3>
           <p className="mt-1 text-[11px]" style={{ color: T.faint }}>O que merece resposta primeiro.</p>
         </div>
-        <span className="flex size-7 items-center justify-center rounded-full text-[11px] font-bold" style={{ background: T.text, color: T.bg }}>
+        <span className="flex size-7 items-center justify-center rounded-full text-[11px] font-bold" style={{ background: T.primary, color: T.primaryForeground }}>
           {priorities.length}
         </span>
       </div>
@@ -2843,8 +2845,8 @@ function BudgetBoard({
         <button
           type="button"
           onClick={onNewBudget}
-          className="mt-5 inline-flex items-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-          style={{ background: T.text, color: T.bg }}
+          className="mt-5 inline-flex items-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+          style={{ background: T.primary, color: T.primaryForeground }}
         >
           <Plus size={15} />
           Novo orçamento
@@ -2894,8 +2896,8 @@ function BudgetBoard({
                 onClick={() => setActiveStage(stage.id)}
                 className="flex min-h-11 items-center justify-between gap-2 rounded-[10px] px-3 py-2 text-left transition-[background-color,color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--markly-accent)]"
                 style={{
-                  background: active ? T.text : "transparent",
-                  color: active ? T.bg : T.muted,
+                  background: active ? T.primarySoft : "transparent",
+                  color: active ? T.primaryForeground : T.muted,
                 }}
               >
                 <span className="truncate text-[11px] font-semibold">{stage.title}</span>
@@ -2986,7 +2988,7 @@ function BudgetDetailPanel({
       <SheetContent
         side="right"
         className="w-full overflow-y-auto border-l p-0 sm:max-w-[520px]"
-        style={{ background: "rgba(5,14,12,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-card)", borderColor: T.borderStrong, color: T.text }}
       >
         <SheetHeader className="border-b px-6 py-5 pr-14" style={{ borderColor: T.border }}>
           <span className="w-fit border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ borderColor: T.border, color: T.accent, background: "color-mix(in srgb, var(--markly-accent) 6%, transparent)" }}>
@@ -3030,7 +3032,7 @@ function BudgetDetailPanel({
             <h3 className="mb-3 text-sm font-semibold" style={{ color: T.text }}>Referências</h3>
             <div className="grid grid-cols-2 gap-3">
               {["Referência 01", "Referência 02"].map((label) => (
-                <div key={label} className="flex h-28 flex-col items-center justify-center border text-center" style={{ background: "linear-gradient(145deg, color-mix(in srgb, var(--markly-accent) 8%, transparent), rgba(0,71,65,0.12))", borderColor: T.border }}>
+                <div key={label} className="flex h-28 flex-col items-center justify-center border text-center" style={{ background: "linear-gradient(145deg, color-mix(in srgb, var(--markly-accent) 8%, transparent), color-mix(in srgb, var(--markly-primary) 12%, transparent))", borderColor: T.border }}>
                   <ImageIcon size={18} style={{ color: T.accent }} />
                   <span className="mt-2 text-[12px] font-semibold" style={{ color: T.muted }}>{label}</span>
                 </div>
@@ -3130,7 +3132,7 @@ function BudgetFilterMenu({
           <Calendar size={15} />
           Filtro
           {activeCount > 0 && (
-            <span className="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: T.accent, color: T.bg }}>
+            <span className="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: T.primary, color: T.primaryForeground }}>
               {activeCount}
             </span>
           )}
@@ -3140,7 +3142,7 @@ function BudgetFilterMenu({
         align="end"
         sideOffset={10}
         className="w-[380px] rounded-[18px] border p-3 shadow-2xl backdrop-blur-xl"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         <DropdownMenuLabel className="px-1 pb-2 pt-1">
           <span className="block text-[11px] uppercase tracking-[0.16em]" style={{ color: T.faint }}>Filtrar orçamentos</span>
@@ -3166,7 +3168,7 @@ function BudgetFilterMenu({
                     onClick={() => toggleFlag(flag.id)}
                     aria-pressed={active}
                     className="rounded-full border px-3 py-1.5 text-[11px] font-semibold transition duration-200 hover:-translate-y-0.5"
-                    style={{ background: active ? T.text : "color-mix(in srgb, var(--markly-text) 2.5%, transparent)", borderColor: active ? T.text : T.border, color: active ? T.bg : T.muted }}
+                    style={{ background: active ? T.primarySoft : "color-mix(in srgb, var(--markly-text) 2.5%, transparent)", borderColor: active ? T.primary : T.border, color: active ? T.primary : T.muted }}
                   >
                     {flag.label}
                   </button>
@@ -3209,8 +3211,8 @@ function BudgetFilterMenu({
               onChange(draft)
               setOpen(false)
             }}
-            className="rounded-[10px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-            style={{ background: T.text, color: T.bg }}
+            className="rounded-[10px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+            style={{ background: T.primary, color: T.primaryForeground }}
           >
             Aplicar filtros
           </button>
@@ -3304,8 +3306,8 @@ function NewBudgetButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:shadow-[0_14px_34px_color-mix(in srgb, var(--markly-text) 16%, transparent)] active:translate-y-0"
-      style={{ background: T.text, borderColor: "color-mix(in srgb, var(--markly-text) 26%, transparent)", color: T.bg }}
+      className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)] hover:shadow-[0_14px_34px_color-mix(in srgb, var(--markly-text) 16%, transparent)] active:translate-y-0"
+      style={{ background: T.primary, borderColor: T.primary, color: T.primaryForeground }}
     >
       <Plus size={15} />
       Novo
@@ -3359,7 +3361,7 @@ function NewBudgetModal({
         style={{ background: T.card, borderColor: T.borderStrong, color: T.text, boxShadow: "0 30px 100px rgba(0,0,0,0.62)" }}
       >
         <DialogHeader className="border-b px-6 py-5 pr-14" style={{ borderColor: T.border }}>
-          <div className="inline-flex w-fit items-center gap-2 border px-3 py-1 text-[11px] font-semibold" style={{ background: "rgba(0,71,65,0.18)", borderColor: T.border, color: T.accent }}>
+          <div className="inline-flex w-fit items-center gap-2 border px-3 py-1 text-[11px] font-semibold" style={{ background: "color-mix(in srgb, var(--markly-primary) 18%, transparent)", borderColor: T.border, color: T.accent }}>
             Pipeline comercial
           </div>
           <DialogTitle className="font-display text-2xl" style={{ color: T.text }}>
@@ -3375,31 +3377,31 @@ function NewBudgetModal({
             <FinanceSelectField label="Cliente" value={draft.client || "Selecionar ou criar cliente"} options={["Selecionar ou criar cliente", ...budgetClients]} onChange={(value) => update("client", value === "Selecionar ou criar cliente" ? "" : value)} />
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Nome do projeto</span>
-              <input value={draft.title} onChange={(event) => update("title", event.target.value)} placeholder={verticalConfig.projectTitlePlaceholder} className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.title} onChange={(event) => update("title", event.target.value)} placeholder={verticalConfig.projectTitlePlaceholder} className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <FinanceSelectField label={verticalConfig.styleFieldLabel} value={draft.style || "Selecionar"} options={["Selecionar", ...verticalConfig.styleOptions]} onChange={(value) => update("style", value === "Selecionar" ? "" : value)} />
             {verticalConfig.placementFieldLabel && (
               <label className="grid gap-1.5">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>{verticalConfig.placementFieldLabel}</span>
-                <input value={draft.bodyPlacement} onChange={(event) => update("bodyPlacement", event.target.value)} placeholder={verticalConfig.placementFieldPlaceholder} className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+                <input value={draft.bodyPlacement} onChange={(event) => update("bodyPlacement", event.target.value)} placeholder={verticalConfig.placementFieldPlaceholder} className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
               </label>
             )}
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Tamanho aproximado</span>
-              <input value={draft.size} onChange={(event) => update("size", event.target.value)} placeholder="Ex: 12cm, fechamento, 2 sessões..." className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.size} onChange={(event) => update("size", event.target.value)} placeholder="Ex: 12cm, fechamento, 2 sessões..." className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <FinanceSelectField label="Origem do pedido" value={draft.source} options={budgetSources.filter((item) => item !== "Todos")} onChange={(value) => update("source", value)} />
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Valor mínimo</span>
-              <input value={draft.minValue} onChange={(event) => update("minValue", event.target.value)} placeholder="R$ 0,00" className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.minValue} onChange={(event) => update("minValue", event.target.value)} placeholder="R$ 0,00" className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Valor máximo</span>
-              <input value={draft.maxValue} onChange={(event) => update("maxValue", event.target.value)} placeholder="R$ 0,00" className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.maxValue} onChange={(event) => update("maxValue", event.target.value)} placeholder="R$ 0,00" className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Valor do sinal</span>
-              <input value={draft.depositValue} onChange={(event) => update("depositValue", event.target.value)} placeholder="R$ 0,00" className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.depositValue} onChange={(event) => update("depositValue", event.target.value)} placeholder="R$ 0,00" className="h-11 border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <FinanceSelectField label="Status inicial" value={draft.status} options={budgetInitialStatuses} onChange={(value) => update("status", value as NewBudgetDraft["status"])} />
           </div>
@@ -3411,7 +3413,7 @@ function NewBudgetModal({
               onChange={(event) => update("description", event.target.value)}
               placeholder="Descreva a ideia do cliente, referências, observações e detalhes importantes."
               className="min-h-24 resize-none border bg-transparent px-3.5 py-3 text-sm outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]"
-              style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+              style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
             />
           </label>
 
@@ -3422,7 +3424,7 @@ function NewBudgetModal({
               onChange={(event) => update("internalNotes", event.target.value)}
               placeholder="Notas internas opcionais para o studio."
               className="min-h-20 resize-none border bg-transparent px-3.5 py-3 text-sm outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]"
-              style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+              style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
             />
           </label>
 
@@ -3446,11 +3448,11 @@ function NewBudgetModal({
           )}
         </div>
 
-        <div className="flex flex-col-reverse gap-3 border-t px-6 py-4 sm:flex-row sm:items-center sm:justify-end" style={{ borderColor: T.border, background: "rgba(2,8,6,0.58)" }}>
+        <div className="flex flex-col-reverse gap-3 border-t px-6 py-4 sm:flex-row sm:items-center sm:justify-end" style={{ borderColor: T.border, background: "var(--markly-panel)" }}>
           <button type="button" onClick={() => onOpenChange(false)} className="rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)]" style={{ borderColor: T.border, color: T.muted }}>
             Cancelar
           </button>
-          <button type="button" onClick={save} className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]" style={{ background: T.text, color: T.bg }}>
+          <button type="button" onClick={save} className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:opacity-95" style={{ background: T.primary, color: T.primaryForeground }}>
             Criar orçamento
           </button>
         </div>
@@ -3555,8 +3557,8 @@ function ClientsView({
             <button
               type="button"
               onClick={onNewClient}
-              className="mt-5 inline-flex items-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-              style={{ background: T.text, color: T.bg }}
+              className="mt-5 inline-flex items-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+              style={{ background: T.primary, color: T.primaryForeground }}
             >
               <Plus size={15} />
               Novo cliente
@@ -3581,7 +3583,7 @@ function ClientsView({
                     type="button"
                     onClick={() => onOpenClient(client)}
                     className={cn("group grid items-center gap-3 border-b px-4 py-3 text-left transition duration-200 last:border-b-0 hover:bg-[color-mix(in_srgb,var(--markly-text)_4.5%,transparent)]", tableGridCols)}
-                    style={{ background: index % 2 === 0 ? "color-mix(in srgb, var(--markly-text) 1.2%, transparent)" : "rgba(2,8,6,0.24)", borderColor: T.border }}
+                    style={{ background: index % 2 === 0 ? "color-mix(in srgb, var(--markly-text) 1.2%, transparent)" : "var(--markly-row-alt)", borderColor: T.border }}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.18, delay: index * 0.025 }}
@@ -3705,12 +3707,12 @@ function ClientFilterMenu({
         <button
           type="button"
           className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)]"
-          style={{ background: activeCount ? "color-mix(in srgb, var(--markly-accent) 9%, transparent)" : "rgba(2,8,6,0.34)", borderColor: activeCount ? "color-mix(in srgb, var(--markly-accent) 30%, transparent)" : T.border, color: activeCount ? T.text : T.muted }}
+          style={{ background: activeCount ? "color-mix(in srgb, var(--markly-accent) 9%, transparent)" : "var(--markly-surface-soft)", borderColor: activeCount ? "color-mix(in srgb, var(--markly-accent) 30%, transparent)" : T.border, color: activeCount ? T.text : T.muted }}
         >
           <Calendar size={15} />
           Filtro
           {activeCount > 0 && (
-            <span className="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: T.accent, color: T.bg }}>
+            <span className="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: T.primary, color: T.primaryForeground }}>
               {activeCount}
             </span>
           )}
@@ -3720,7 +3722,7 @@ function ClientFilterMenu({
         align="end"
         sideOffset={10}
         className="w-[420px] rounded-[18px] border p-3 shadow-2xl backdrop-blur-xl"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         <DropdownMenuLabel className="px-1 pb-2 pt-1">
           <span className="block text-[11px] uppercase tracking-[0.16em]" style={{ color: T.faint }}>Filtrar clientes</span>
@@ -3745,7 +3747,7 @@ function ClientFilterMenu({
                     onClick={() => toggleFlag(flag.id)}
                     aria-pressed={active}
                     className="rounded-full border px-3 py-1.5 text-[11px] font-semibold transition duration-200 hover:-translate-y-0.5"
-                    style={{ background: active ? T.text : "color-mix(in srgb, var(--markly-text) 2.5%, transparent)", borderColor: active ? T.text : T.border, color: active ? T.bg : T.muted }}
+                    style={{ background: active ? T.primarySoft : "color-mix(in srgb, var(--markly-text) 2.5%, transparent)", borderColor: active ? T.primary : T.border, color: active ? T.primary : T.muted }}
                   >
                     {flag.label}
                   </button>
@@ -3781,8 +3783,8 @@ function ClientFilterMenu({
               onChange(draft)
               setOpen(false)
             }}
-            className="rounded-[10px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-            style={{ background: T.text, color: T.bg }}
+            className="rounded-[10px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+            style={{ background: T.primary, color: T.primaryForeground }}
           >
             Aplicar filtros
           </button>
@@ -3833,7 +3835,7 @@ function ClientSearchModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className="gap-0 overflow-hidden rounded-[22px] border p-0 sm:max-w-[620px]"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         <DialogHeader className="sr-only">
           <DialogTitle>Buscar clientes</DialogTitle>
@@ -3935,8 +3937,8 @@ function NewClientButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:shadow-[0_14px_34px_color-mix(in srgb, var(--markly-text) 16%, transparent)] active:translate-y-0"
-      style={{ background: T.text, borderColor: "color-mix(in srgb, var(--markly-text) 26%, transparent)", color: T.bg }}
+      className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)] hover:shadow-[0_14px_34px_color-mix(in srgb, var(--markly-text) 16%, transparent)] active:translate-y-0"
+      style={{ background: T.primary, borderColor: T.primary, color: T.primaryForeground }}
     >
       <Plus size={15} />
       Novo
@@ -3985,11 +3987,11 @@ function NewClientModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="grid max-h-[90vh] grid-rows-[auto_1fr_auto] overflow-hidden rounded-[24px] border p-0 sm:max-w-[860px] [&>button]:right-5 [&>button]:top-5 [&>button]:rounded-full [&>button]:text-[color-mix(in srgb, var(--markly-text) 58%, transparent)] [&>button:hover]:text-[#F0EDE4]"
-        style={{ background: "rgba(5,14,12,0.98)", borderColor: T.borderStrong, color: T.text, boxShadow: "0 30px 100px rgba(0,0,0,0.62)" }}
+        className="grid max-h-[90vh] grid-rows-[auto_1fr_auto] overflow-hidden rounded-[24px] border p-0 sm:max-w-[860px] [&>button]:right-5 [&>button]:top-5 [&>button]:rounded-full [&>button]:text-[color-mix(in srgb, var(--markly-text) 58%, transparent)] [&>button:hover]:text-[var(--markly-text)]"
+        style={{ background: "var(--markly-card)", borderColor: T.borderStrong, color: T.text, boxShadow: "0 30px 100px rgba(0,0,0,0.62)" }}
       >
         <DialogHeader className="border-b px-6 py-5 pr-14" style={{ borderColor: T.border }}>
-          <div className="inline-flex w-fit items-center gap-2 border px-3 py-1 text-[11px] font-semibold" style={{ background: "rgba(0,71,65,0.18)", borderColor: T.border, color: T.accent }}>
+          <div className="inline-flex w-fit items-center gap-2 border px-3 py-1 text-[11px] font-semibold" style={{ background: "color-mix(in srgb, var(--markly-primary) 18%, transparent)", borderColor: T.border, color: T.accent }}>
             CRM do studio
           </div>
           <DialogTitle className="font-display text-2xl" style={{ color: T.text }}>
@@ -4004,19 +4006,19 @@ function NewClientModal({
           <div className="grid gap-4 md:grid-cols-2">
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Nome completo</span>
-              <input value={draft.name} onChange={(event) => update("name", event.target.value)} placeholder="Ex: Bruno Souza" className={fieldClass} style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.name} onChange={(event) => update("name", event.target.value)} placeholder="Ex: Bruno Souza" className={fieldClass} style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>WhatsApp/telefone</span>
-              <input value={draft.whatsapp} onChange={(event) => update("whatsapp", event.target.value)} placeholder="+55 21 99999-0000" className={fieldClass} style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.whatsapp} onChange={(event) => update("whatsapp", event.target.value)} placeholder="+55 21 99999-0000" className={fieldClass} style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Instagram</span>
-              <input value={draft.instagram} onChange={(event) => update("instagram", event.target.value)} placeholder="@cliente" className={fieldClass} style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.instagram} onChange={(event) => update("instagram", event.target.value)} placeholder="@cliente" className={fieldClass} style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>E-mail</span>
-              <input value={draft.email} onChange={(event) => update("email", event.target.value)} placeholder="cliente@email.com" className={fieldClass} style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.email} onChange={(event) => update("email", event.target.value)} placeholder="cliente@email.com" className={fieldClass} style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <FinanceSelectField label="Origem do cliente" value={draft.source || "Selecionar origem"} options={["Selecionar origem", ...clientSourceOptions.filter((item) => item !== "Todos")]} onChange={(value) => update("source", value === "Selecionar origem" ? "" : value)} />
             <FinanceSelectField label={`${verticalConfig.styleFieldLabel} de interesse`} value={draft.style || "Selecionar"} options={["Selecionar", ...verticalConfig.styleOptions]} onChange={(value) => update("style", value === "Selecionar" ? "" : value)} />
@@ -4024,13 +4026,13 @@ function NewClientModal({
             <FinanceSelectField label="Preferência de contato" value={draft.contactPreference} options={clientContactPreferences} onChange={(value) => update("contactPreference", value)} />
             <label className="grid gap-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: T.faint }}>Cidade</span>
-              <input value={draft.city} onChange={(event) => update("city", event.target.value)} placeholder="Opcional" className={fieldClass} style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }} />
+              <input value={draft.city} onChange={(event) => update("city", event.target.value)} placeholder="Opcional" className={fieldClass} style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }} />
             </label>
             <button
               type="button"
               onClick={() => update("acceptsReminders", !draft.acceptsReminders)}
               className="flex h-11 items-center justify-between gap-3 rounded-[12px] border px-3.5 text-left text-sm font-semibold transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)]"
-              style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+              style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
             >
               <span>Aceita lembretes</span>
               <span className="flex size-5 items-center justify-center border" style={{ background: draft.acceptsReminders ? T.accent : "transparent", borderColor: draft.acceptsReminders ? T.accent : T.border, color: draft.acceptsReminders ? T.bg : T.faint }}>
@@ -4046,7 +4048,7 @@ function NewClientModal({
               onChange={(event) => update("idea", event.target.value)}
               placeholder="Ex: Fine line na costela, referência floral, tamanho pequeno..."
               className={textAreaClass}
-               style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+               style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
             />
           </label>
 
@@ -4057,7 +4059,7 @@ function NewClientModal({
               onChange={(event) => update("internalNotes", event.target.value)}
               placeholder="Notas internas opcionais para o studio."
               className="min-h-20 resize-none border bg-transparent px-3.5 py-3 text-sm outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]"
-               style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+               style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
             />
           </label>
 
@@ -4068,11 +4070,11 @@ function NewClientModal({
           )}
         </div>
 
-        <div className="flex flex-col-reverse gap-3 border-t px-6 py-4 sm:flex-row sm:items-center sm:justify-end" style={{ borderColor: T.border, background: "rgba(2,8,6,0.58)" }}>
+        <div className="flex flex-col-reverse gap-3 border-t px-6 py-4 sm:flex-row sm:items-center sm:justify-end" style={{ borderColor: T.border, background: "var(--markly-panel)" }}>
           <button type="button" onClick={() => onOpenChange(false)} className="rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)]" style={{ borderColor: T.border, color: T.muted }}>
             Cancelar
           </button>
-          <button type="button" onClick={save} className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]" style={{ background: T.text, color: T.bg }}>
+          <button type="button" onClick={save} className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:opacity-95" style={{ background: T.primary, color: T.primaryForeground }}>
             Salvar cliente
           </button>
         </div>
@@ -4125,7 +4127,7 @@ function ClientDetailPanel({
       <SheetContent
         side="right"
         className="w-full overflow-y-auto border-l p-0 sm:max-w-[560px]"
-        style={{ background: "rgba(5,14,12,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-card)", borderColor: T.borderStrong, color: T.text }}
       >
         <SheetHeader className="border-b px-6 py-5 pr-14" style={{ borderColor: T.border }}>
           <div className="flex flex-wrap items-center gap-2">
@@ -4481,9 +4483,9 @@ function MessagesView({ messages }: { messages: MessageThread[] }) {
                     onClick={() => setQuickFilter(filter)}
                     className="rounded-[999px] border px-3 py-1.5 text-[11px] font-semibold transition duration-200 hover:-translate-y-0.5"
                     style={{
-                      background: active ? T.text : "transparent",
-                      borderColor: active ? T.text : T.border,
-                      color: active ? T.bg : T.muted,
+                      background: active ? T.primarySoft : "transparent",
+                      borderColor: active ? T.primary : T.border,
+                      color: active ? T.primary : T.muted,
                     }}
                   >
                     {filter}
@@ -4571,8 +4573,8 @@ function MessagesView({ messages }: { messages: MessageThread[] }) {
               <button
                 type="button"
                 onClick={() => runMessageAction("Marcar como resolvida")}
-                className="inline-flex items-center justify-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-                style={{ background: T.text, color: T.bg }}
+                className="inline-flex items-center justify-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+                style={{ background: T.primary, color: T.primaryForeground }}
               >
                 <CheckCircle2 size={15} />
                 Resolver
@@ -4655,8 +4657,8 @@ function MessagesView({ messages }: { messages: MessageThread[] }) {
                     <button
                       type="button"
                       onClick={() => runMessageAction("Usar resposta sugerida")}
-                      className="rounded-[12px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-                      style={{ background: T.text, color: T.bg }}
+                      className="rounded-[12px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+                      style={{ background: T.primary, color: T.primaryForeground }}
                     >
                       Usar resposta
                     </button>
@@ -4720,7 +4722,7 @@ function PortfolioCover({ item, compact = false }: { item: PortfolioItem; compac
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--markly-text) 20%, transparent), transparent 24%), radial-gradient(circle at 82% 80%, rgba(0,71,65,0.22), transparent 28%)",
+            "radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--markly-text) 20%, transparent), transparent 24%), radial-gradient(circle at 82% 80%, color-mix(in srgb, var(--markly-primary) 22%, transparent), transparent 28%)",
         }}
       />
       <div className="absolute inset-4 border" style={{ borderColor: "color-mix(in srgb, var(--markly-text) 12%, transparent)" }} />
@@ -4729,7 +4731,7 @@ function PortfolioCover({ item, compact = false }: { item: PortfolioItem; compac
           <ImageIcon size={17} />
         </span>
         {item.featured && (
-          <span className="border px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em]" style={{ background: T.text, borderColor: T.text, color: T.bg }}>
+          <span className="border px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em]" style={{ background: T.primary, borderColor: T.primary, color: T.primaryForeground }}>
             Destaque
           </span>
         )}
@@ -4826,8 +4828,8 @@ function PortfolioView({
             <button
               type="button"
               onClick={onNewItem}
-              className="mt-5 inline-flex items-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-              style={{ background: T.text, color: T.bg }}
+              className="mt-5 inline-flex items-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+              style={{ background: T.primary, color: T.primaryForeground }}
             >
               <Plus size={15} />
               Novo trabalho
@@ -4920,7 +4922,7 @@ function PortfolioFilterMenu({
           <ImageIcon size={15} />
           Filtro
           {activeCount > 0 && (
-            <span className="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: T.accent, color: T.bg }}>
+            <span className="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: T.primary, color: T.primaryForeground }}>
               {activeCount}
             </span>
           )}
@@ -4959,7 +4961,7 @@ function PortfolioFilterMenu({
                     type="button"
                     onClick={() => toggleFlag(id)}
                     className="rounded-full border px-3 py-1.5 text-[11px] font-semibold transition duration-200 hover:-translate-y-0.5"
-                    style={{ background: active ? T.text : "color-mix(in srgb, var(--markly-text) 2.5%, transparent)", borderColor: active ? T.text : T.border, color: active ? T.bg : T.muted }}
+                    style={{ background: active ? T.primarySoft : "color-mix(in srgb, var(--markly-text) 2.5%, transparent)", borderColor: active ? T.primary : T.border, color: active ? T.primary : T.muted }}
                   >
                     {label}
                   </button>
@@ -4979,8 +4981,8 @@ function PortfolioFilterMenu({
               onChange(draft)
               setOpen(false)
             }}
-            className="rounded-[10px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-            style={{ background: T.text, color: T.bg }}
+            className="rounded-[10px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+            style={{ background: T.primary, color: T.primaryForeground }}
           >
             Aplicar filtros
           </button>
@@ -5075,8 +5077,8 @@ function NewPortfolioButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:shadow-[0_14px_34px_rgba(240,237,228,0.16)] active:translate-y-0"
-      style={{ background: T.text, borderColor: "color-mix(in srgb, var(--markly-text) 26%, transparent)", color: T.bg }}
+      className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)] hover:shadow-[0_14px_34px_rgba(240,237,228,0.16)] active:translate-y-0"
+      style={{ background: T.primary, borderColor: T.primary, color: T.primaryForeground }}
     >
       <Plus size={15} />
       Novo
@@ -5130,7 +5132,7 @@ function NewPortfolioModal({
         style={{ background: "color-mix(in srgb, var(--markly-bg-sec) 98%, black)", borderColor: T.borderStrong, color: T.text, boxShadow: "0 30px 100px rgba(0,0,0,0.62)" }}
       >
         <DialogHeader className="border-b px-6 py-5 pr-14" style={{ borderColor: T.border }}>
-          <div className="inline-flex w-fit items-center gap-2 border px-3 py-1 text-[11px] font-semibold" style={{ background: "rgba(0,71,65,0.18)", borderColor: T.border, color: T.accent }}>
+          <div className="inline-flex w-fit items-center gap-2 border px-3 py-1 text-[11px] font-semibold" style={{ background: "color-mix(in srgb, var(--markly-primary) 18%, transparent)", borderColor: T.border, color: T.accent }}>
             Biblioteca profissional
           </div>
           <DialogTitle className="font-display text-2xl" style={{ color: T.text }}>
@@ -5235,7 +5237,7 @@ function NewPortfolioModal({
           <button type="button" onClick={() => onOpenChange(false)} className="rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)]" style={{ borderColor: T.border, color: T.muted }}>
             Cancelar
           </button>
-          <button type="button" onClick={save} className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]" style={{ background: T.text, color: T.bg }}>
+          <button type="button" onClick={save} className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:opacity-95" style={{ background: T.primary, color: T.primaryForeground }}>
             Salvar trabalho
           </button>
         </div>
@@ -5278,7 +5280,7 @@ function PortfolioDetailPanel({
         <SheetHeader className="border-b px-6 py-5 pr-14" style={{ borderColor: T.border }}>
           <div className="flex flex-wrap items-center gap-2">
             <ClientBadge style={portfolioStatusStyle(item.status)}>{item.status}</ClientBadge>
-            {item.featured && <ClientBadge style={{ background: T.text, borderColor: T.text, color: T.bg }}>Destaque</ClientBadge>}
+            {item.featured && <ClientBadge style={{ background: T.primary, borderColor: T.primary, color: T.primaryForeground }}>Destaque</ClientBadge>}
           </div>
           <SheetTitle className="font-display text-2xl" style={{ color: T.text }}>{item.title}</SheetTitle>
           <SheetDescription style={{ color: T.muted }}>
@@ -5580,7 +5582,7 @@ function ProfileSettingsCard({
             value={draft.name}
             onChange={(event) => update("name", event.target.value)}
             className="h-11 rounded-[12px] border bg-transparent px-3.5 text-sm font-semibold outline-none"
-            style={{ background: "rgba(2,8,6,0.52)", borderColor: T.border, color: T.text }}
+            style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
           />
         </label>
         <label className="grid gap-1.5">
@@ -5590,7 +5592,7 @@ function ProfileSettingsCard({
             value={draft.email}
             onChange={(event) => update("email", event.target.value)}
             className="h-11 rounded-[12px] border bg-transparent px-3.5 text-sm font-semibold outline-none"
-            style={{ background: "rgba(2,8,6,0.52)", borderColor: T.border, color: T.text }}
+            style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
           />
         </label>
         <label className="grid gap-1.5">
@@ -5600,7 +5602,7 @@ function ProfileSettingsCard({
             onChange={(event) => update("phone", event.target.value)}
             placeholder="(11) 90000-0000"
             className="h-11 rounded-[12px] border bg-transparent px-3.5 text-sm font-semibold outline-none placeholder:text-[color-mix(in srgb, var(--markly-text) 38%, transparent)]"
-            style={{ background: "rgba(2,8,6,0.52)", borderColor: T.border, color: T.text }}
+            style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
           />
         </label>
         <label className="grid gap-1.5">
@@ -5610,7 +5612,7 @@ function ProfileSettingsCard({
             onChange={(event) => update("whatsapp", event.target.value)}
             placeholder="(11) 90000-0000"
             className="h-11 rounded-[12px] border bg-transparent px-3.5 text-sm font-semibold outline-none placeholder:text-[color-mix(in srgb, var(--markly-text) 38%, transparent)]"
-            style={{ background: "rgba(2,8,6,0.52)", borderColor: T.border, color: T.text }}
+            style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
           />
         </label>
         <label className="grid gap-1.5 sm:col-span-2">
@@ -5620,7 +5622,7 @@ function ProfileSettingsCard({
             onChange={(event) => update("instagram", event.target.value)}
             placeholder="@seu.estudio"
             className="h-11 rounded-[12px] border bg-transparent px-3.5 text-sm font-semibold outline-none placeholder:text-[color-mix(in srgb, var(--markly-text) 38%, transparent)]"
-            style={{ background: "rgba(2,8,6,0.52)", borderColor: T.border, color: T.text }}
+            style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
           />
         </label>
       </div>
@@ -5637,7 +5639,7 @@ function ProfileSettingsCard({
           disabled={!hasChanges}
           onClick={handleSave}
           className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-40"
-          style={{ background: T.text, color: T.bg }}
+          style={{ background: T.primary, color: T.primaryForeground }}
         >
           Salvar alterações
         </button>
@@ -5666,7 +5668,7 @@ function ManageSelectField({
         <SelectTrigger
           className="h-11 rounded-[13px] border px-3.5 text-left text-[13px] font-semibold shadow-none data-[placeholder]:text-[color-mix(in_srgb,var(--markly-text)_42%,transparent)]"
           style={{
-            background: "rgba(2,8,6,0.62)",
+            background: "var(--markly-input)",
             borderColor: value ? "color-mix(in srgb, var(--markly-text) 18%, transparent)" : T.border,
             color: value ? T.text : T.faint,
           }}
@@ -5674,14 +5676,14 @@ function ManageSelectField({
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent
-          className="z-[160] rounded-[14px] border bg-[#06110f] p-1 text-[#F0EDE4] shadow-[0_24px_70px_rgba(0,0,0,0.58)]"
+          className="z-[160] rounded-[14px] border bg-[var(--markly-popover)] p-1 text-[var(--markly-text)] shadow-[0_24px_70px_rgba(0,0,0,0.58)]"
           style={{ borderColor: "color-mix(in srgb, var(--markly-text) 14%, transparent)" }}
         >
           {options.map((option) => (
             <SelectItem
               key={option}
               value={option}
-              className="rounded-[10px] px-3 py-2.5 text-[13px] text-[color-mix(in srgb, var(--markly-text) 76%, transparent)] focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[#F0EDE4]"
+              className="rounded-[10px] px-3 py-2.5 text-[13px] text-[color-mix(in srgb, var(--markly-text) 76%, transparent)] focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[var(--markly-text)]"
             >
               {option}
             </SelectItem>
@@ -5707,7 +5709,7 @@ function ManageTimeField({
     <div
       className="rounded-[14px] border p-3 transition duration-200"
       style={{
-        background: disabled ? "rgba(2,8,6,0.28)" : "rgba(2,8,6,0.62)",
+        background: disabled ? "var(--markly-surface-soft)" : "var(--markly-input)",
         borderColor: disabled ? "color-mix(in srgb, var(--markly-text) 7%, transparent)" : "color-mix(in srgb, var(--markly-text) 13%, transparent)",
         opacity: disabled ? 0.55 : 1,
       }}
@@ -5721,14 +5723,14 @@ function ManageTimeField({
           <SelectValue />
         </SelectTrigger>
         <SelectContent
-          className="z-[160] max-h-[240px] rounded-[14px] border bg-[#06110f] p-1 text-[#F0EDE4] shadow-[0_24px_70px_rgba(0,0,0,0.58)]"
+          className="z-[160] max-h-[240px] rounded-[14px] border bg-[var(--markly-popover)] p-1 text-[var(--markly-text)] shadow-[0_24px_70px_rgba(0,0,0,0.58)]"
           style={{ borderColor: "color-mix(in srgb, var(--markly-text) 14%, transparent)" }}
         >
           {timeOptions.map((option) => (
             <SelectItem
               key={option}
               value={option}
-              className="rounded-[10px] px-3 py-2.5 text-[13px] font-semibold text-[color-mix(in srgb, var(--markly-text) 78%, transparent)] focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[#F0EDE4]"
+              className="rounded-[10px] px-3 py-2.5 text-[13px] font-semibold text-[color-mix(in srgb, var(--markly-text) 78%, transparent)] focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[var(--markly-text)]"
             >
               {option}
             </SelectItem>
@@ -5755,9 +5757,9 @@ function ManageStyleChip({
       aria-pressed={active}
       className="rounded-full border px-3.5 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5"
       style={{
-        background: active ? T.text : "rgba(2,8,6,0.46)",
-        borderColor: active ? T.text : T.border,
-        color: active ? T.bg : T.muted,
+        background: active ? T.primary : "var(--markly-panel)",
+        borderColor: active ? T.primary : T.border,
+        color: active ? T.primaryForeground : T.muted,
         boxShadow: active ? "0 10px 24px color-mix(in srgb, var(--markly-accent) 10%, transparent)" : "none",
       }}
     >
@@ -5851,11 +5853,11 @@ function StudioManageModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="grid max-h-[88vh] grid-rows-[auto_1fr_auto] gap-0 overflow-hidden rounded-[24px] border p-0 sm:max-w-[860px] [&>button]:right-5 [&>button]:top-5 [&>button]:rounded-full [&>button]:text-[color-mix(in srgb, var(--markly-text) 58%, transparent)] [&>button:hover]:text-[#F0EDE4]"
-        style={{ background: "rgba(5,14,12,0.98)", borderColor: T.borderStrong, color: T.text, boxShadow: "0 30px 100px rgba(0,0,0,0.62)" }}
+        className="grid max-h-[88vh] grid-rows-[auto_1fr_auto] gap-0 overflow-hidden rounded-[24px] border p-0 sm:max-w-[860px] [&>button]:right-5 [&>button]:top-5 [&>button]:rounded-full [&>button]:text-[color-mix(in srgb, var(--markly-text) 58%, transparent)] [&>button:hover]:text-[var(--markly-text)]"
+        style={{ background: "var(--markly-card)", borderColor: T.borderStrong, color: T.text, boxShadow: "0 30px 100px rgba(0,0,0,0.62)" }}
       >
         <DialogHeader className="border-b px-6 py-5 pr-14" style={{ borderColor: T.border }}>
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold" style={{ background: "rgba(0,71,65,0.18)", borderColor: T.border, color: T.accent }}>
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold" style={{ background: "color-mix(in srgb, var(--markly-primary) 18%, transparent)", borderColor: T.border, color: T.accent }}>
             Studio ativo
           </div>
           <DialogTitle className="font-display text-2xl" style={{ color: T.text }}>
@@ -5880,7 +5882,7 @@ function StudioManageModal({
                     active && "shadow-[0_14px_34px_rgba(0,0,0,0.20)]",
                   )}
                   style={{
-                    background: active ? "linear-gradient(135deg, color-mix(in srgb, var(--markly-accent) 12%, transparent), rgba(0,71,65,0.16))" : "rgba(2,8,6,0.42)",
+                    background: active ? "linear-gradient(135deg, color-mix(in srgb, var(--markly-accent) 12%, transparent), color-mix(in srgb, var(--markly-primary) 16%, transparent))" : "var(--markly-panel)",
                     borderColor: active ? "color-mix(in srgb, var(--markly-accent) 24%, transparent)" : T.border,
                     color: active ? T.text : T.muted,
                   }}
@@ -5904,7 +5906,7 @@ function StudioManageModal({
               transition={{ duration: 0.18 }}
             >
           <div className={cn("grid gap-5", activeManageSection === "identity" || activeManageSection === "details" ? "lg:grid-cols-1" : "hidden")}>
-            <section className={cn("rounded-[18px] border p-4", activeManageSection !== "identity" && "hidden")} style={{ background: "rgba(2,8,6,0.46)", borderColor: T.border }}>
+            <section className={cn("rounded-[18px] border p-4", activeManageSection !== "identity" && "hidden")} style={{ background: "var(--markly-panel)", borderColor: T.border }}>
               <p className="text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: T.faint }}>Identidade</p>
               <div className="mt-4 flex items-center gap-4">
                 <DropdownMenu>
@@ -5920,7 +5922,7 @@ function StudioManageModal({
                       ) : (
                         <BrandIcon size={34} strokeWidth={1.75} />
                       )}
-                      <span className="absolute inset-x-2 bottom-2 rounded-full border px-2 py-0.5 text-[9px] font-semibold opacity-0 backdrop-blur transition duration-200 group-hover:opacity-100" style={{ background: "rgba(2,8,6,0.72)", borderColor: T.border, color: T.text }}>
+                      <span className="absolute inset-x-2 bottom-2 rounded-full border px-2 py-0.5 text-[9px] font-semibold opacity-0 backdrop-blur transition duration-200 group-hover:opacity-100" style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}>
                         Trocar
                       </span>
                     </button>
@@ -5930,7 +5932,7 @@ function StudioManageModal({
                     side="right"
                     sideOffset={12}
                     className="z-[170] w-[286px] rounded-[18px] border p-2 shadow-2xl backdrop-blur-xl"
-                    style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+                    style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
                   >
                     <DropdownMenuLabel className="px-2.5 py-2">
                       <span className="block text-[11px] uppercase tracking-[0.16em]" style={{ color: T.faint }}>Ícone do studio</span>
@@ -5946,7 +5948,7 @@ function StudioManageModal({
                             key={option.id}
                             title={option.label}
                             onSelect={() => update("studioIcon", option.id)}
-                            className="flex size-11 cursor-pointer items-center justify-center rounded-[13px] p-0 focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[#F0EDE4]"
+                            className="flex size-11 cursor-pointer items-center justify-center rounded-[13px] p-0 focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[var(--markly-text)]"
                             style={{
                               background: active ? "color-mix(in srgb, var(--markly-accent) 12%, transparent)" : "color-mix(in srgb, var(--markly-text) 2.5%, transparent)",
                               color: active ? T.accent : T.faint,
@@ -6000,7 +6002,7 @@ function StudioManageModal({
               </div>
             </section>
 
-            <section className={cn("grid gap-4 rounded-[18px] border p-4", activeManageSection !== "details" && "hidden")} style={{ background: "rgba(2,8,6,0.46)", borderColor: T.border }}>
+            <section className={cn("grid gap-4 rounded-[18px] border p-4", activeManageSection !== "details" && "hidden")} style={{ background: "var(--markly-panel)", borderColor: T.border }}>
               <div>
                 <label htmlFor="studio-name" className="mb-2 block text-[12px] font-semibold" style={{ color: T.text }}>
                   Nome do studio
@@ -6011,7 +6013,7 @@ function StudioManageModal({
                   onChange={(event) => update("studioName", event.target.value)}
                   placeholder={verticalConfig.studioNamePlaceholder}
                   className="h-11 w-full rounded-[13px] border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]"
-                  style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+                  style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
                 />
               </div>
               <div className="grid gap-4 md:grid-cols-2">
@@ -6034,7 +6036,7 @@ function StudioManageModal({
           </div>
 
           <div className={cn("grid gap-5", activeManageSection === "hours" || activeManageSection === "styles" ? "lg:grid-cols-1" : "hidden")}>
-            <section className={cn("rounded-[18px] border p-4", activeManageSection !== "hours" && "hidden")} style={{ background: "rgba(2,8,6,0.46)", borderColor: T.border }}>
+            <section className={cn("rounded-[18px] border p-4", activeManageSection !== "hours" && "hidden")} style={{ background: "var(--markly-panel)", borderColor: T.border }}>
               <div className="flex items-start gap-3 rounded-[14px] border p-3" style={{ background: "color-mix(in srgb, var(--markly-text) 2.5%, transparent)", borderColor: T.border }}>
                 <LottieCheckbox checked={draft.flexibleHours} onChange={(checked) => update("flexibleHours", checked)} />
                 <div>
@@ -6050,7 +6052,7 @@ function StudioManageModal({
               </div>
             </section>
 
-            <section className={cn("rounded-[18px] border p-4", activeManageSection !== "styles" && "hidden")} style={{ background: "rgba(2,8,6,0.46)", borderColor: T.border }}>
+            <section className={cn("rounded-[18px] border p-4", activeManageSection !== "styles" && "hidden")} style={{ background: "var(--markly-panel)", borderColor: T.border }}>
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: T.faint }}>{verticalConfig.specialtiesLabel}</p>
@@ -6082,7 +6084,7 @@ function StudioManageModal({
           )}
         </div>
 
-        <div className="flex flex-col-reverse gap-3 border-t px-6 py-4 sm:flex-row sm:items-center sm:justify-between" style={{ borderColor: T.border, background: "rgba(2,8,6,0.58)" }}>
+        <div className="flex flex-col-reverse gap-3 border-t px-6 py-4 sm:flex-row sm:items-center sm:justify-between" style={{ borderColor: T.border, background: "var(--markly-panel)" }}>
           <p className="text-[12px]" style={{ color: T.faint }}>
             Seção {activeManagePosition + 1} de {studioManageSections.length} · {studioManageSections[activeManagePosition].label}
           </p>
@@ -6117,7 +6119,7 @@ function StudioManageModal({
               type="button"
               onClick={save}
               className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5"
-              style={{ background: T.text, color: T.bg, boxShadow: "0 12px 32px color-mix(in srgb, var(--markly-accent) 12%, transparent)" }}
+              style={{ background: T.primary, color: T.primaryForeground, boxShadow: "0 12px 32px color-mix(in srgb, var(--markly-accent) 12%, transparent)" }}
             >
               Salvar alterações
             </button>
@@ -6175,7 +6177,7 @@ function StudioSwitcher({
         align="start"
         sideOffset={12}
         className="w-64 rounded-[16px] border p-2 shadow-2xl backdrop-blur-xl"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         <DropdownMenuLabel className="px-3 py-2">
           <span className="block text-[11px] uppercase tracking-[0.16em]" style={{ color: T.faint }}>Studio ativo</span>
@@ -6193,7 +6195,7 @@ function StudioSwitcher({
               return (
                 <DropdownMenuItem
                   key={item.id}
-                  className="flex cursor-pointer items-center gap-2.5 rounded-[12px] px-3 py-2 text-[13px] transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] hover:text-[#F0EDE4] focus:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] focus:text-[#F0EDE4]"
+                  className="flex cursor-pointer items-center gap-2.5 rounded-[12px] px-3 py-2 text-[13px] transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] hover:text-[var(--markly-text)] focus:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] focus:text-[var(--markly-text)]"
                   style={{ color: isActive ? T.accent : "color-mix(in srgb, var(--markly-text) 78%, transparent)" }}
                   onSelect={() => onSwitchStudio(item.id)}
                 >
@@ -6207,13 +6209,13 @@ function StudioSwitcher({
         )}
         <DropdownMenuSeparator className="bg-[color-mix(in srgb, var(--markly-text) 10%, transparent)]" />
         <DropdownMenuItem
-          className="cursor-pointer rounded-[12px] px-3 py-2 text-[13px] text-[color-mix(in srgb, var(--markly-text) 78%, transparent)] transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] hover:text-[#F0EDE4] focus:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] focus:text-[#F0EDE4]"
+          className="cursor-pointer rounded-[12px] px-3 py-2 text-[13px] text-[color-mix(in srgb, var(--markly-text) 78%, transparent)] transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] hover:text-[var(--markly-text)] focus:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] focus:text-[var(--markly-text)]"
           onSelect={onManage}
         >
           Gerenciar studio
         </DropdownMenuItem>
         <DropdownMenuItem
-          className="cursor-pointer rounded-[12px] px-3 py-2 text-[13px] text-[color-mix(in srgb, var(--markly-text) 78%, transparent)] transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] hover:text-[#F0EDE4] focus:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] focus:text-[#F0EDE4]"
+          className="cursor-pointer rounded-[12px] px-3 py-2 text-[13px] text-[color-mix(in srgb, var(--markly-text) 78%, transparent)] transition-colors duration-100 hover:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] hover:text-[var(--markly-text)] focus:bg-[color-mix(in_srgb,var(--markly-text)_14%,transparent)] focus:text-[var(--markly-text)]"
           onSelect={onAddStudio}
         >
           Adicionar novo studio
@@ -6244,7 +6246,7 @@ function SidebarModeSwitcher({
             title={activeMode.title}
             aria-label={`Modo da sidebar: ${activeMode.label}`}
             className="mx-auto flex size-11 items-center justify-center rounded-[15px] border transition duration-200 hover:-translate-y-0.5 hover:bg-[color-mix(in_srgb,var(--markly-text)_7%,transparent)]"
-            style={{ background: "rgba(6,17,15,0.82)", borderColor: T.borderStrong, color: T.accent, boxShadow: "inset 0 1px 0 color-mix(in srgb, var(--markly-text) 6%, transparent)" }}
+            style={{ background: "var(--markly-panel)", borderColor: T.borderStrong, color: T.accent, boxShadow: "inset 0 1px 0 color-mix(in srgb, var(--markly-text) 6%, transparent)" }}
           >
             <ActiveIcon size={18} strokeWidth={1.8} aria-hidden="true" />
             <span className="sr-only">{activeMode.label}</span>
@@ -6255,7 +6257,7 @@ function SidebarModeSwitcher({
           align="end"
           sideOffset={12}
           className="min-w-[180px] rounded-[14px] border p-1.5 shadow-2xl backdrop-blur-xl"
-          style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+          style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
         >
           <DropdownMenuLabel className="px-2.5 py-1.5 text-[10px] uppercase tracking-[0.16em]" style={{ color: T.faint }}>
             Modo da sidebar
@@ -6267,7 +6269,7 @@ function SidebarModeSwitcher({
             return (
               <DropdownMenuItem
                 key={item.id}
-                className="cursor-pointer gap-2.5 rounded-[10px] px-2.5 py-2 focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[#F0EDE4]"
+                className="cursor-pointer gap-2.5 rounded-[10px] px-2.5 py-2 focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[var(--markly-text)]"
                 onSelect={() => onChange(item.id)}
               >
                 <Icon size={15} style={{ color: isActive ? T.accent : T.faint }} />
@@ -6290,7 +6292,7 @@ function SidebarModeSwitcher({
       role="group"
       aria-label="Modo da sidebar"
       className="flex w-full items-center gap-1 rounded-[18px] border p-1 transition-all duration-200"
-      style={{ background: "rgba(6,17,15,0.72)", borderColor: T.borderStrong, boxShadow: "inset 0 1px 0 color-mix(in srgb, var(--markly-text) 6%, transparent)" }}
+      style={{ background: "var(--markly-panel)", borderColor: T.borderStrong, boxShadow: "inset 0 1px 0 color-mix(in srgb, var(--markly-text) 6%, transparent)" }}
     >
       {sidebarLayoutModes.map((item, index) => {
         const Icon = item.icon
@@ -6442,19 +6444,19 @@ function FinanceSelectField({
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger
           className="h-10 rounded-[12px] border px-3 text-[12px] font-semibold shadow-none focus:ring-0"
-          style={{ background: "rgba(2,8,6,0.52)", borderColor: T.border, color: T.text }}
+          style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
         >
           <SelectValue />
         </SelectTrigger>
         <SelectContent
           className="z-[160] rounded-[14px] border p-1 shadow-2xl"
-          style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+          style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
         >
           {options.map((option) => (
             <SelectItem
               key={option}
               value={option}
-              className="rounded-[10px] text-[12px] font-semibold focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[#F0EDE4]"
+              className="rounded-[10px] text-[12px] font-semibold focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[var(--markly-text)]"
             >
               {option}
             </SelectItem>
@@ -6471,10 +6473,10 @@ function FinanceLaunchButton({ onClick, compact = false }: { onClick: () => void
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-[12px] border text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:shadow-[0_14px_34px_color-mix(in srgb, var(--markly-text) 16%, transparent)] active:translate-y-0",
+        "inline-flex items-center justify-center gap-2 rounded-[12px] border text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)] hover:shadow-[0_14px_34px_color-mix(in srgb, var(--markly-text) 16%, transparent)] active:translate-y-0",
         compact ? "px-3 py-2" : "px-4 py-2.5",
       )}
-      style={{ background: T.text, borderColor: "color-mix(in srgb, var(--markly-text) 26%, transparent)", color: T.bg }}
+      style={{ background: T.primary, borderColor: T.primary, color: T.primaryForeground }}
     >
       <Plus size={15} />
       Novo lançamento
@@ -7086,11 +7088,11 @@ function FinanceLaunchModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="grid max-h-[90vh] grid-rows-[auto_1fr_auto] overflow-hidden rounded-[24px] border p-0 sm:max-w-[720px] [&>button]:right-5 [&>button]:top-5 [&>button]:rounded-full [&>button]:text-[color-mix(in srgb, var(--markly-text) 58%, transparent)] [&>button:hover]:text-[#F0EDE4]"
-        style={{ background: "rgba(5,14,12,0.98)", borderColor: T.borderStrong, color: T.text, boxShadow: "0 30px 100px rgba(0,0,0,0.62)" }}
+        className="grid max-h-[90vh] grid-rows-[auto_1fr_auto] overflow-hidden rounded-[24px] border p-0 sm:max-w-[720px] [&>button]:right-5 [&>button]:top-5 [&>button]:rounded-full [&>button]:text-[color-mix(in srgb, var(--markly-text) 58%, transparent)] [&>button:hover]:text-[var(--markly-text)]"
+        style={{ background: "var(--markly-card)", borderColor: T.borderStrong, color: T.text, boxShadow: "0 30px 100px rgba(0,0,0,0.62)" }}
       >
         <DialogHeader className="border-b px-6 py-5 pr-14" style={{ borderColor: T.border }}>
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold" style={{ background: "rgba(0,71,65,0.18)", borderColor: T.border, color: T.accent }}>
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold" style={{ background: "color-mix(in srgb, var(--markly-primary) 18%, transparent)", borderColor: T.border, color: T.accent }}>
             Controle financeiro
           </div>
           <DialogTitle className="font-display text-2xl" style={{ color: T.text }}>
@@ -7112,7 +7114,7 @@ function FinanceLaunchModal({
                 onChange={(event) => update("description", event.target.value)}
                 placeholder={verticalConfig.financeExamplePlaceholder}
                 className="h-11 rounded-[13px] border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]"
-                style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+                style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
               />
             </label>
             <label className="grid gap-1.5">
@@ -7122,7 +7124,7 @@ function FinanceLaunchModal({
                 onChange={(event) => update("amount", event.target.value)}
                 placeholder="R$ 0,00"
                 className="h-11 rounded-[13px] border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]"
-                style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+                style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
               />
             </label>
             <label className="grid gap-1.5">
@@ -7132,7 +7134,7 @@ function FinanceLaunchModal({
                 onChange={(event) => update("date", event.target.value)}
                 placeholder="08/07"
                 className="h-11 rounded-[13px] border bg-transparent px-3.5 text-sm font-semibold outline-none transition placeholder:text-[color-mix(in srgb, var(--markly-text) 34%, transparent)] focus:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)]"
-                style={{ background: "rgba(2,8,6,0.62)", borderColor: T.border, color: T.text }}
+                style={{ background: "var(--markly-input)", borderColor: T.border, color: T.text }}
               />
             </label>
             <FinanceSelectField label="Cliente" value={draft.client} options={financeClients} onChange={(value) => update("client", value)} />
@@ -7146,7 +7148,7 @@ function FinanceLaunchModal({
           )}
         </div>
 
-        <div className="flex flex-col-reverse gap-3 border-t px-6 py-4 sm:flex-row sm:items-center sm:justify-end" style={{ borderColor: T.border, background: "rgba(2,8,6,0.58)" }}>
+        <div className="flex flex-col-reverse gap-3 border-t px-6 py-4 sm:flex-row sm:items-center sm:justify-end" style={{ borderColor: T.border, background: "var(--markly-panel)" }}>
           <button
             type="button"
             onClick={() => onOpenChange(false)}
@@ -7158,8 +7160,8 @@ function FinanceLaunchModal({
           <button
             type="button"
             onClick={save}
-            className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
-            style={{ background: T.text, color: T.bg }}
+            className="rounded-[12px] px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)]"
+            style={{ background: T.primary, color: T.primaryForeground }}
           >
             Salvar lançamento
           </button>
@@ -7213,7 +7215,7 @@ function SearchModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className="gap-0 overflow-hidden rounded-[22px] border p-0 sm:max-w-[560px]"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         <DialogHeader className="sr-only">
           <DialogTitle>Buscar no Markly</DialogTitle>
@@ -7370,9 +7372,9 @@ function DateFilterMenu({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)] hover:text-[#F0EDE4] active:translate-y-0"
+          className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)] hover:text-[var(--markly-text)] active:translate-y-0"
           style={{
-            background: hasFilter ? "color-mix(in srgb, var(--markly-accent) 9%, transparent)" : "rgba(2,8,6,0.34)",
+            background: hasFilter ? "color-mix(in srgb, var(--markly-accent) 9%, transparent)" : "var(--markly-surface-soft)",
             borderColor: hasFilter ? "color-mix(in srgb, var(--markly-accent) 30%, transparent)" : T.border,
             color: hasFilter ? T.text : T.muted,
           }}
@@ -7380,7 +7382,7 @@ function DateFilterMenu({
           <Calendar size={15} />
           Filtro
           {hasFilter && (
-            <span className="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: T.accent, color: T.bg }}>
+            <span className="ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: T.primary, color: T.primaryForeground }}>
               ativo
             </span>
           )}
@@ -7390,7 +7392,7 @@ function DateFilterMenu({
         align="end"
         sideOffset={10}
         className="markly-date-filter-menu w-[356px] rounded-[18px] border p-3 shadow-2xl backdrop-blur-xl"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         <DropdownMenuLabel className="px-1 pb-2 pt-1">
           <span className="block text-[11px] uppercase tracking-[0.16em]" style={{ color: T.faint }}>Filtrar por data</span>
@@ -7407,7 +7409,7 @@ function DateFilterMenu({
                 onClick={() => setActiveField(field)}
                 className="group flex h-12 w-full items-center justify-between rounded-[12px] border px-3 text-left transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-accent)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--markly-text)_4%,transparent)]"
                 style={{
-                  background: active ? "color-mix(in srgb, var(--markly-accent) 8%, transparent)" : "rgba(2,8,6,0.64)",
+                  background: active ? "color-mix(in srgb, var(--markly-accent) 8%, transparent)" : "var(--markly-input)",
                   borderColor: active ? "color-mix(in srgb, var(--markly-accent) 34%, transparent)" : T.border,
                   color: filled ? T.text : T.faint,
                 }}
@@ -7431,7 +7433,7 @@ function DateFilterMenu({
         <div
           className="markly-date-calendar-panel mx-1 mt-1 rounded-[14px] border p-2"
           style={{
-            background: "linear-gradient(180deg, color-mix(in srgb, var(--markly-accent) 4.5%, transparent), rgba(2,8,6,0.72))",
+            background: "linear-gradient(180deg, color-mix(in srgb, var(--markly-accent) 4.5%, transparent), var(--markly-input))",
             borderColor: T.border,
           }}
         >
@@ -7445,10 +7447,10 @@ function DateFilterMenu({
               months: "flex flex-col",
               month: "flex flex-col gap-3",
               caption: "relative flex h-9 items-center justify-center",
-              caption_label: "text-[13px] font-semibold capitalize text-[#F0EDE4]",
+              caption_label: "text-[13px] font-semibold capitalize text-[var(--markly-text)]",
               nav: "absolute inset-x-0 top-0 flex h-9 items-center justify-between",
               nav_button:
-                "flex size-8 items-center justify-center rounded-[10px] border border-[color-mix(in srgb, var(--markly-text) 12%, transparent)] bg-[rgba(2,8,6,0.56)] p-0 text-[#D8D0BF] opacity-100 transition hover:border-[color-mix(in_srgb,var(--markly-accent)_32%,transparent)] hover:bg-[color-mix(in_srgb,var(--markly-accent)_8%,transparent)]",
+                "flex size-8 items-center justify-center rounded-[10px] border border-[color-mix(in srgb, var(--markly-text) 12%, transparent)] bg-[var(--markly-input)] p-0 text-[var(--markly-muted)] opacity-100 transition hover:border-[color-mix(in_srgb,var(--markly-accent)_32%,transparent)] hover:bg-[color-mix(in_srgb,var(--markly-accent)_8%,transparent)]",
               nav_button_previous: "static",
               nav_button_next: "static",
               table: "w-full border-collapse",
@@ -7456,10 +7458,10 @@ function DateFilterMenu({
               head_cell: "flex h-7 items-center justify-center text-[10px] font-semibold uppercase text-[color-mix(in srgb, var(--markly-text) 42%, transparent)]",
               row: "mt-1 grid grid-cols-7 gap-1",
               cell: "p-0 text-center",
-              day: "flex size-8 items-center justify-center rounded-[10px] border border-transparent bg-transparent p-0 text-[12px] font-semibold text-[color-mix(in srgb, var(--markly-text) 72%, transparent)] transition hover:border-[color-mix(in_srgb,var(--markly-accent)_24%,transparent)] hover:bg-[color-mix(in_srgb,var(--markly-accent)_8%,transparent)] hover:text-[#F0EDE4]",
+              day: "flex size-8 items-center justify-center rounded-[10px] border border-transparent bg-transparent p-0 text-[12px] font-semibold text-[color-mix(in srgb, var(--markly-text) 72%, transparent)] transition hover:border-[color-mix(in_srgb,var(--markly-accent)_24%,transparent)] hover:bg-[color-mix(in_srgb,var(--markly-accent)_8%,transparent)] hover:text-[var(--markly-text)]",
               day_selected:
-                "border-[color-mix(in srgb, var(--markly-accent) 55%, transparent)] bg-[#F0EDE4] text-[#020806] hover:bg-[#F0EDE4] hover:text-[#020806] focus:bg-[#F0EDE4] focus:text-[#020806]",
-              day_today: "border-[color-mix(in srgb, var(--markly-accent) 26%, transparent)] text-[#D8D0BF]",
+                "border-[color-mix(in srgb, var(--markly-accent) 55%, transparent)] bg-[var(--markly-primary)] text-[var(--markly-primary-foreground)] hover:bg-[var(--markly-primary-hover)] hover:text-[var(--markly-primary-foreground)] focus:bg-[var(--markly-primary)] focus:text-[var(--markly-primary-foreground)]",
+              day_today: "border-[color-mix(in srgb, var(--markly-accent) 26%, transparent)] text-[var(--markly-muted)]",
               day_outside: "text-[color-mix(in srgb, var(--markly-text) 24%, transparent)]",
               day_disabled: "text-[color-mix(in srgb, var(--markly-text) 18%, transparent)]",
             }}
@@ -7479,7 +7481,7 @@ function DateFilterMenu({
             type="button"
             onClick={apply}
             className="rounded-[10px] px-3 py-2 text-[12px] font-semibold transition duration-200 hover:-translate-y-0.5"
-            style={{ background: T.text, color: T.bg }}
+            style={{ background: T.primary, color: T.primaryForeground }}
           >
             Aplicar
           </button>
@@ -7512,8 +7514,8 @@ function CreateMenu({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] hover:shadow-[0_14px_34px_color-mix(in srgb, var(--markly-text) 16%, transparent)] active:translate-y-0"
-          style={{ background: T.text, borderColor: "color-mix(in srgb, var(--markly-text) 26%, transparent)", color: T.bg }}
+          className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--markly-primary-hover)] hover:shadow-[0_14px_34px_color-mix(in srgb, var(--markly-text) 16%, transparent)] active:translate-y-0"
+          style={{ background: T.primary, borderColor: T.primary, color: T.primaryForeground }}
         >
           <Plus size={15} /> Novo
         </button>
@@ -7522,7 +7524,7 @@ function CreateMenu({
         align="end"
         sideOffset={10}
         className="w-[320px] rounded-[18px] border p-2 shadow-2xl backdrop-blur-xl"
-        style={{ background: "rgba(6,17,15,0.98)", borderColor: T.borderStrong, color: T.text }}
+        style={{ background: "var(--markly-popover)", borderColor: T.borderStrong, color: T.text }}
       >
         <DropdownMenuLabel className="px-3 py-2 text-[11px] uppercase tracking-[0.16em]" style={{ color: T.faint }}>
           Criação rápida
@@ -7533,7 +7535,7 @@ function CreateMenu({
           return (
             <DropdownMenuItem
               key={action.label}
-              className="cursor-pointer rounded-[12px] px-3 py-2.5 focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[#F0EDE4]"
+              className="cursor-pointer rounded-[12px] px-3 py-2.5 focus:bg-[color-mix(in_srgb,var(--markly-text)_8%,transparent)] focus:text-[var(--markly-text)]"
               onSelect={() => {
                 if (action.label === "Novo orçamento") return onCreateBudget()
                 if (action.label === "Novo cliente") return onCreateClient()
@@ -7764,14 +7766,14 @@ export default function DevDashboard() {
 
   const sidebarVars = useMemo(
     () => ({
-      "--sidebar": appearanceMode === "light" ? "#FFFFFF" : "#020806",
-      "--sidebar-foreground": appearanceMode === "light" ? "#17231E" : T.text,
-      "--sidebar-border": appearanceMode === "light" ? "rgba(16,35,27,0.12)" : "color-mix(in srgb, var(--markly-text) 10%, transparent)",
-      "--sidebar-accent": appearanceMode === "light" ? "rgba(13,92,83,0.07)" : "color-mix(in srgb, var(--markly-accent) 8%, transparent)",
-      "--sidebar-accent-foreground": appearanceMode === "light" ? "#17231E" : T.text,
-      "--background": appearanceMode === "light" ? "#FBFEFB" : T.bg,
-      "--foreground": appearanceMode === "light" ? "#17231E" : T.text,
-      "--border": appearanceMode === "light" ? "rgba(16,35,27,0.12)" : "color-mix(in srgb, var(--markly-text) 10%, transparent)",
+      "--sidebar": appearanceMode === "light" ? "#FFFFFF" : "var(--markly-bg-sec)",
+      "--sidebar-foreground": appearanceMode === "light" ? "#53625B" : T.muted,
+      "--sidebar-border": appearanceMode === "light" ? "#DFE9E4" : T.border,
+      "--sidebar-accent": appearanceMode === "light" ? "#EAF6F0" : "var(--markly-primary-soft)",
+      "--sidebar-accent-foreground": appearanceMode === "light" ? "#145C46" : T.text,
+      "--background": appearanceMode === "light" ? "#F7FAF8" : T.bg,
+      "--foreground": appearanceMode === "light" ? "#17211D" : T.text,
+      "--border": appearanceMode === "light" ? "#DFE9E4" : T.border,
     }) as CSSProperties,
     [appearanceMode],
   )
@@ -7941,24 +7943,29 @@ export default function DevDashboard() {
       <Sidebar
         collapsible="icon"
         className={cn(
-          "top-16 h-[calc(100svh-4rem)] border-r border-[color-mix(in srgb, var(--markly-text) 10%, transparent)] [&_[data-sidebar=sidebar]]:relative [&_[data-sidebar=sidebar]]:overflow-hidden",
+          "top-16 h-[calc(100svh-4rem)] border-r [&_[data-sidebar=sidebar]]:relative [&_[data-sidebar=sidebar]]:overflow-hidden",
           appearanceMode === "light"
-            ? "[&_[data-sidebar=sidebar]]:shadow-[8px_0_24px_rgba(23,35,30,0.08)]"
-            : "[&_[data-sidebar=sidebar]]:shadow-[18px_0_70px_rgba(0,0,0,0.34)]",
+            ? "border-[#DFE9E4] [&_[data-sidebar=sidebar]]:bg-white [&_[data-sidebar=sidebar]]:shadow-none"
+            : "border-[color-mix(in_srgb,var(--markly-text)_10%,transparent)] [&_[data-sidebar=sidebar]]:shadow-[18px_0_70px_rgba(0,0,0,0.34)]",
         )}
       >
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 z-0"
           style={{
-            background:
-              "radial-gradient(circle at 18% 4%, color-mix(in srgb, var(--markly-accent) 10%, transparent), transparent 28%), radial-gradient(circle at 78% 34%, rgba(0,71,65,0.28), transparent 34%), linear-gradient(180deg, rgba(6,17,15,0.98), rgba(2,8,6,0.98) 56%, rgba(3,11,9,0.98))",
+            background: appearanceMode === "light"
+              ? "#FFFFFF"
+              : "linear-gradient(180deg, var(--markly-bg-sec), var(--markly-bg))",
           }}
         />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-y-0 right-0 z-0 w-px"
-          style={{ background: "linear-gradient(180deg, transparent, color-mix(in srgb, var(--markly-accent) 20%, transparent), transparent)" }}
+          style={{
+            background: appearanceMode === "light"
+              ? "#DFE9E4"
+              : "linear-gradient(180deg, transparent, color-mix(in srgb, var(--markly-accent) 20%, transparent), transparent)",
+          }}
         />
 
         <SidebarHeader className="relative z-10 px-2 pb-3 pt-4">
@@ -7984,22 +7991,27 @@ export default function DevDashboard() {
                       isActive={isActive}
                       tooltip={label}
                       onClick={() => setActiveSection(id)}
-                      className="relative flex! h-11 items-center gap-0! rounded-[15px] py-0! pl-0! pr-8! text-[color-mix(in srgb, var(--markly-text) 64%, transparent)] transition-[background-color,color,box-shadow,transform] duration-300 hover:bg-[color-mix(in_srgb,var(--markly-text)_5.5%,transparent)] hover:text-[#F0EDE4] data-[active=true]:bg-transparent data-[active=true]:text-[#F0EDE4] group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:h-11! group-data-[collapsible=icon]:w-11! group-data-[collapsible=icon]:pr-0!"
+                      className={cn(
+                        "relative flex! h-11 items-center gap-0! rounded-[12px] py-0! pl-0! pr-8! transition-[background-color,color] duration-200 hover:bg-[var(--markly-primary-soft)] data-[active=true]:bg-transparent group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:h-11! group-data-[collapsible=icon]:w-11! group-data-[collapsible=icon]:pr-0!",
+                        appearanceMode === "light"
+                          ? "text-[#53625B] hover:text-[#145C46] data-[active=true]:text-[#145C46]"
+                          : "text-[color-mix(in_srgb,var(--markly-text)_64%,transparent)] hover:text-[var(--markly-text)] data-[active=true]:text-[var(--markly-text)]",
+                      )}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="markly-sidebar-active"
-                          className="absolute inset-y-0 left-0 right-0 rounded-[15px] group-data-[collapsible=icon]:right-auto group-data-[collapsible=icon]:h-11 group-data-[collapsible=icon]:w-11"
+                          className="absolute inset-y-0 left-0 right-0 rounded-[12px] group-data-[collapsible=icon]:right-auto group-data-[collapsible=icon]:h-11 group-data-[collapsible=icon]:w-11"
                           style={{
-                            background: "linear-gradient(90deg, color-mix(in srgb, var(--markly-accent) 12%, transparent), rgba(0,71,65,0.18), rgba(0,71,65,0.08))",
-                            boxShadow: "inset 0 1px 0 color-mix(in srgb, var(--markly-text) 8%, transparent), 0 10px 28px rgba(0,0,0,0.16)",
+                            background: appearanceMode === "light" ? "#EAF6F0" : "var(--markly-primary-soft)",
+                            boxShadow: "none",
                           }}
                           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                         />
                       )}
                       <span
                         className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center transition-colors duration-200"
-                        style={{ color: isActive ? T.accent : appearanceMode === "light" ? "rgba(23,35,30,0.58)" : "color-mix(in srgb, var(--markly-text) 58%, transparent)" }}
+                        style={{ color: isActive ? T.primary : appearanceMode === "light" ? "#53625B" : "color-mix(in srgb, var(--markly-text) 58%, transparent)" }}
                       >
                         <Icon size={19} strokeWidth={1.85} />
                       </span>
@@ -8009,8 +8021,8 @@ export default function DevDashboard() {
                     </SidebarMenuButton>
                     {badge && (
                       <SidebarMenuBadge
-                        className="right-3 top-1/2! h-5 min-w-[1.65rem] -translate-y-1/2 rounded-full border px-2 text-center text-[10px] font-bold shadow-[0_8px_18px_color-mix(in srgb, var(--markly-accent) 12%, transparent)]"
-                        style={{ background: T.accent, borderColor: "color-mix(in srgb, var(--markly-text) 32%, transparent)", color: T.bg }}
+                        className="right-3 top-1/2! h-5 min-w-[1.65rem] -translate-y-1/2 rounded-full border px-2 text-center text-[10px] font-bold"
+                        style={{ background: T.primary, borderColor: "transparent", color: T.primaryForeground }}
                       >
                         {badge}
                       </SidebarMenuBadge>
@@ -8028,7 +8040,7 @@ export default function DevDashboard() {
       </Sidebar>
 
       <SidebarInset className="min-h-screen min-w-0 bg-[var(--markly-bg)] pt-16 text-[var(--markly-text)]">
-        <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b px-4 backdrop-blur md:px-7" style={{ background: "color-mix(in srgb, var(--markly-bg-sec) 88%, transparent)", borderColor: T.border }}>
+        <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b px-4 md:px-7" style={{ background: appearanceMode === "light" ? "#FFFFFF" : "color-mix(in srgb, var(--markly-bg-sec) 92%, transparent)", borderColor: T.border, boxShadow: "none" }}>
           <div className="flex min-w-0 items-center gap-4">
             <a href="#/painel" className="flex shrink-0 items-center gap-2.5 rounded-[14px] px-1 py-1.5 transition duration-200 hover:bg-[color-mix(in_srgb,var(--markly-text)_3.5%,transparent)]" aria-label="Markly">
               <img src={marklyIcon} alt="" className="size-9 object-contain" style={{ filter: "drop-shadow(0 0 16px color-mix(in srgb, var(--markly-accent) 8%, transparent))" }} aria-hidden="true" />
@@ -8048,9 +8060,9 @@ export default function DevDashboard() {
               onClick={toggleAppearanceMode}
               className="markly-theme-toggle group relative hidden h-10 w-[82px] items-center rounded-full border p-1 transition duration-200 hover:-translate-y-0.5 md:inline-flex"
               style={{
-                background: appearanceMode === "light" ? "rgba(23,35,30,0.08)" : "rgba(240,237,228,0.10)",
-                borderColor: appearanceMode === "light" ? "rgba(23,35,30,0.22)" : "rgba(240,237,228,0.22)",
-                color: appearanceMode === "light" ? "#17231E" : T.muted,
+                background: appearanceMode === "light" ? "#F1F7F4" : "color-mix(in srgb, var(--markly-text) 10%, transparent)",
+                borderColor: appearanceMode === "light" ? "#DFE9E4" : T.border,
+                color: appearanceMode === "light" ? "#17211D" : T.muted,
               }}
               aria-label={appearanceMode === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
               title={appearanceMode === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
@@ -8060,9 +8072,9 @@ export default function DevDashboard() {
                 animate={{ x: appearanceMode === "light" ? 40 : 0 }}
                 transition={{ type: "spring", stiffness: 420, damping: 30 }}
                 style={{
-                  background: appearanceMode === "light" ? "#17231E" : T.text,
-                  color: appearanceMode === "light" ? "#F5F0E6" : T.bg,
-                  boxShadow: "0 10px 22px rgba(0,0,0,0.16)",
+                  background: appearanceMode === "light" ? "#145C46" : T.text,
+                  color: appearanceMode === "light" ? "#FFFFFF" : T.bg,
+                  boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
                 }}
               >
                 {appearanceMode === "light" ? <Sun size={15} /> : <Moon size={15} />}
@@ -8098,10 +8110,10 @@ export default function DevDashboard() {
               <motion.div
                 className="markly-status-chip relative mb-3 inline-flex items-center gap-2 overflow-hidden border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em]"
                 style={{
-                  background: "linear-gradient(90deg, color-mix(in srgb, var(--markly-accent) 18%, transparent), rgba(0,71,65,0.18), color-mix(in srgb, var(--markly-accent) 6%, transparent))",
+                  background: "linear-gradient(90deg, color-mix(in srgb, var(--markly-accent) 18%, transparent), color-mix(in srgb, var(--markly-primary) 18%, transparent), color-mix(in srgb, var(--markly-accent) 6%, transparent))",
                   borderColor: "color-mix(in srgb, var(--markly-accent) 32%, transparent)",
                   color: T.text,
-                  boxShadow: "0 14px 34px rgba(0,71,65,0.18), inset 0 1px 0 color-mix(in srgb, var(--markly-text) 12%, transparent)",
+                  boxShadow: "0 14px 34px color-mix(in srgb, var(--markly-primary) 18%, transparent), inset 0 1px 0 color-mix(in srgb, var(--markly-text) 12%, transparent)",
                 }}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -8168,7 +8180,7 @@ export default function DevDashboard() {
                     }
                     setSearchOpen(true)
                   }}
-                  className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)] hover:text-[#F0EDE4]"
+                  className="inline-flex items-center gap-2 rounded-[12px] border px-4 py-2.5 text-sm transition duration-200 hover:border-[color-mix(in_srgb,var(--markly-text)_22%,transparent)] hover:text-[var(--markly-text)]"
                   style={{ borderColor: T.border, color: T.muted }}
                 >
                   <Search size={15} /> Buscar
